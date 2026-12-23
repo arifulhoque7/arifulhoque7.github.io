@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ariful Hoque</title>
-<meta name="description" content="Ariful Hoque, SaaS and AI engineer and Software Engineer II at weDevs. Two Laravel SaaS products built from scratch and LLM features on 32,000+ WordPress installs.">
+<meta name="description" content="Ariful Hoque, SaaS and AI engineer. Multi-tenant Laravel SaaS built from scratch and LLM features shipped to 34,000+ WordPress installs.">
 <meta property="og:title" content="Ariful Hoque">
-<meta property="og:description" content="SaaS and AI engineer. Multi-tenant Laravel SaaS built from scratch and LLM features shipped to 32,000+ WordPress installs.">
+<meta property="og:description" content="SaaS and AI engineer. Multi-tenant Laravel SaaS built from scratch and LLM features shipped to 34,000+ WordPress installs.">
 <meta property="og:image" content="https://arifulhoque7.github.io/assets/og-cover.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="627">
@@ -19,1119 +19,395 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%230a0a0a'/><text y='71' x='50' font-size='60' font-family='Helvetica,Arial' font-weight='bold' fill='white' text-anchor='middle'>A</text></svg>">
 <style>
 :root{
-  --page:#f4f4f5; --card:#ffffff; --card-2:#f7f7f8; --line:#e7e7ea;
-  --ink:#0a0a0a; --muted:#52525b; --faint:#8b8b94;
-  --accent:#0a0a0a; --accent-ink:#0a0a0a; --accent-soft:#efeff1;
-  --sh:0 1px 2px rgba(0,0,0,.04), 0 6px 20px rgba(0,0,0,.05);
-  --sh-lg:0 2px 8px rgba(0,0,0,.06), 0 24px 56px rgba(0,0,0,.12);
-  --mono:"Inter Tight",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-  --sans:"Inter Tight",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --bg:#eef1f6;--card:#fff;--ink:#1a1a2e;--muted:#5a5a7a;--faint:#8e8ea0;
+  --accent:#1a1a2e;--accent-soft:#e8eaf0;
+  --sans:"Inter Tight",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+  --r:16px;--sh:0 1px 3px rgba(0,0,0,.04),0 8px 24px rgba(0,0,0,.06);
   --e:cubic-bezier(.16,1,.3,1);
-  --r:18px;
 }
-*{box-sizing:border-box}
+*{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--page);color:var(--ink);font-family:var(--sans);
-     line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:clip}
+body{font-family:var(--sans);background:var(--bg);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
 img{max-width:100%;display:block}
+ul{list-style:none}
 
-#bar{position:fixed;top:0;left:0;height:3px;width:0;background:var(--accent);z-index:99;transition:width .1s linear}
+/* NAV */
+nav{position:sticky;top:0;z-index:50;background:rgba(238,241,246,.85);backdrop-filter:blur(12px);border-bottom:1px solid rgba(0,0,0,.06)}
+.nav-inner{max-width:1200px;margin:0 auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between;height:64px}
+.nav-logo{font-size:20px;font-weight:700;letter-spacing:-.02em}
+.nav-links{display:flex;align-items:center;gap:32px}
+.nav-links a{font-size:14px;font-weight:500;color:var(--muted);transition:color .2s}
+.nav-links a:hover{color:var(--ink)}
+.nav-cta{font-size:14px;font-weight:600;padding:10px 22px;border-radius:999px;background:var(--ink);color:#fff;transition:.3s var(--e)}
+.nav-cta:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,0,0,.18)}
+@media(max-width:640px){.nav-links a:not(.nav-cta){display:none}}
 
-.shell{max-width:1280px;margin:0 auto;padding:22px 18px 60px;
-       display:grid;grid-template-columns:272px minmax(0,1fr);gap:20px;align-items:start}
-@media(max-width:980px){.shell{grid-template-columns:1fr;padding-top:14px}}
-
-.side{position:sticky;top:22px;background:var(--card);border:1px solid var(--line);
-      border-radius:var(--r);box-shadow:var(--sh);padding:26px 20px 18px;text-align:center}
-@media(max-width:980px){.side{position:static}}
-.srole{font-size:12.5px;color:var(--faint);font-family:var(--mono);letter-spacing:.04em}
-.sname{font-size:21px;font-weight:700;letter-spacing:-.02em;margin:1px 0 13px}
-.socials{display:flex;justify-content:center;gap:9px;margin-bottom:17px}
-.socials a{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);
-  display:grid;place-items:center;color:var(--muted);background:var(--card-2);
-  transition:transform .3s var(--e),background .3s,color .3s,border-color .3s}
-.socials a:hover{transform:translateY(-3px);background:var(--accent);color:#fff;border-color:var(--accent)}
-.socials svg{width:16px;height:16px;fill:currentColor}
-.ctas{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:20px}
-.btn{display:inline-flex;align-items:center;gap:7px;padding:10px 17px;border-radius:999px;
-     font-size:14px;font-weight:600;border:1.5px solid var(--accent);transition:.3s var(--e);white-space:nowrap}
-.btn.solid{background:var(--accent);color:#fff}
-.btn.solid:hover{background:#27272a;border-color:#27272a;transform:translateY(-2px);box-shadow:0 10px 24px rgba(0,0,0,.22)}
-.btn.ghost{color:var(--accent-ink);background:transparent}
-.btn.ghost:hover{background:var(--accent-soft);transform:translateY(-2px)}
-.snav{border-top:1px solid var(--line);padding-top:14px;text-align:left}
-.snav a{display:flex;align-items:center;gap:11px;padding:10px 13px;border-radius:12px;
-  color:var(--muted);font-size:14.5px;font-weight:500;transition:.25s var(--e);margin-bottom:2px}
-.snav a svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.8;flex:none}
-.snav a:hover{background:var(--card-2);color:var(--ink)}
-.snav a.on{background:#0a0a0a;color:#fff;font-weight:600}
-@media(max-width:980px){
-  .snav{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;-webkit-overflow-scrolling:touch}
-  .snav a{white-space:nowrap;margin:0}
+/* HERO */
+.hero{max-width:1200px;margin:40px auto 0;padding:0 24px}
+.hero-card{background:var(--card);border-radius:24px;box-shadow:var(--sh);overflow:hidden;display:grid;grid-template-columns:1fr 420px;min-height:480px}
+.hero-text{padding:60px 56px;display:flex;flex-direction:column;justify-content:center}
+.hero-stats{display:flex;gap:28px;margin-bottom:20px}
+.hero-stat-n{font-size:24px;font-weight:800;letter-spacing:-.02em}
+.hero-stat-t{font-size:12px;color:var(--faint);margin-top:2px}
+.hero-tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.hero-tag{font-size:12px;font-weight:500;padding:6px 14px;border-radius:999px;background:var(--accent-soft);color:var(--muted)}
+.hero-name{font-size:clamp(42px,5.6vw,72px);font-weight:800;line-height:1;letter-spacing:-.04em;margin-bottom:16px}
+.hero-desc{font-size:15px;color:var(--muted);line-height:1.7;max-width:480px;margin-bottom:28px}
+.hero-actions{display:flex;gap:12px;align-items:center}
+.hero-btn{padding:14px 28px;border-radius:999px;font-size:15px;font-weight:600;background:var(--ink);color:#fff;transition:.3s var(--e);display:inline-flex;align-items:center;gap:8px}
+.hero-btn:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(0,0,0,.2)}
+.hero-btn-ghost{padding:14px 28px;border-radius:999px;font-size:15px;font-weight:600;border:1.5px solid var(--ink);color:var(--ink);transition:.3s var(--e)}
+.hero-btn-ghost:hover{background:var(--accent-soft);transform:translateY(-2px)}
+.hero-img{position:relative;overflow:hidden}
+.hero-img img{width:100%;height:100%;object-fit:cover;object-position:50% 18%}
+@media(max-width:860px){
+  .hero-card{grid-template-columns:1fr}
+  .hero-text{padding:40px 28px}
+  .hero-img{height:360px}
 }
 
-.main{display:flex;flex-direction:column;gap:20px;min-width:0}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh)}
-.pad{padding:28px}
-@media(max-width:600px){.pad{padding:20px}}
-.kicker{display:inline-flex;align-items:center;gap:7px;font-size:11.5px;font-family:var(--mono);
-  color:var(--muted);border:1px solid var(--line);background:var(--card-2);
-  padding:4px 11px;border-radius:999px;letter-spacing:.05em;text-transform:uppercase}
-.sechead{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:20px;flex-wrap:wrap}
-.sechead h2{margin:0;font-size:clamp(22px,3.4vw,30px);letter-spacing:-.025em;font-weight:700}
-.sechead p{margin:4px 0 0;color:var(--faint);font-size:14px}
+/* SECTION SHELL */
+.section{max-width:1200px;margin:48px auto 0;padding:0 24px}
+.sec-title{font-size:clamp(28px,4vw,42px);font-weight:800;letter-spacing:-.03em;margin-bottom:12px}
+.sec-sub{font-size:15px;color:var(--muted);margin-bottom:32px;max-width:560px}
 
-.hero{display:grid;grid-template-columns:300px minmax(0,1fr);overflow:hidden}
-@media(max-width:820px){.hero{grid-template-columns:1fr}}
-.heroimg{background:linear-gradient(160deg,#27272a,#52525b);overflow:hidden}
-.heroimg img{width:100%;height:100%;object-fit:cover;object-position:50% 18%;transition:transform 1s var(--e)}
-.hero:hover .heroimg img{transform:scale(1.045)}
-@media(max-width:820px){.heroimg{height:300px}}
-.herotext{padding:40px 34px;display:flex;flex-direction:column;justify-content:center}
-@media(max-width:600px){.herotext{padding:26px 20px}}
-.hi{color:var(--faint);font-size:15px;margin:0 0 4px}
-.hero h1{margin:0 0 14px;font-size:clamp(34px,5.6vw,56px);line-height:1.04;letter-spacing:-.035em;font-weight:800}
-.chips{display:flex;flex-wrap:wrap;gap:8px 18px;margin-bottom:22px}
-.chip{display:inline-flex;align-items:center;gap:7px;font-size:13.5px;color:var(--muted)}
-.chip::before{content:'';width:7px;height:7px;border-radius:2px;background:var(--accent)}
-.hirewrap{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
-.arrowb{width:46px;height:46px;border-radius:50%;background:var(--accent);color:#fff;
-  display:grid;place-items:center;transition:.35s var(--e)}
-.arrowb:hover{transform:rotate(45deg) scale(1.08);background:#27272a}
-.arrowb svg{width:18px;height:18px;stroke:currentColor;stroke-width:2.2;fill:none}
-
-.strip{display:flex;align-items:center;gap:16px;padding:16px 24px;overflow:hidden}
-.strip .lbl{font-size:12.5px;color:var(--faint);font-family:var(--mono);white-space:nowrap;flex:none;z-index:2}
-.track{flex:1;min-width:0;overflow:hidden;position:relative;
-  -webkit-mask-image:linear-gradient(90deg,transparent,#000 36px,#000 calc(100% - 36px),transparent);
-  mask-image:linear-gradient(90deg,transparent,#000 36px,#000 calc(100% - 36px),transparent)}
-.marq{display:flex;gap:34px;animation:slide 26s linear infinite;align-items:center;width:max-content}
-.strip:hover .marq{animation-play-state:paused}
-@keyframes slide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-.marq span{font-size:16px;font-weight:700;color:var(--faint);white-space:nowrap;
-  letter-spacing:-.02em;opacity:.75;transition:.3s}
-.marq span:hover{color:var(--accent);opacity:1}
-
-.bigsay{font-size:clamp(19px,2.9vw,26px);line-height:1.42;letter-spacing:-.02em;
-  font-weight:600;margin:0;text-align:center}
-
-.statrow{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:26px}
-@media(max-width:760px){.statrow{grid-template-columns:repeat(2,1fr)}}
-.stat{background:var(--card-2);border:1px solid var(--line);border-radius:14px;padding:18px 16px;transition:.35s var(--e)}
-.stat:hover{transform:translateY(-4px);border-color:var(--accent);box-shadow:var(--sh)}
-.stat .n{font-size:clamp(24px,3.6vw,31px);font-weight:800;letter-spacing:-.03em;line-height:1.1}
-.stat .t{font-size:12.5px;color:var(--faint);margin-top:3px;line-height:1.35}
-
-.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}
-@media(max-width:700px){.grid2{grid-template-columns:1fr}}
-.skill{display:flex;align-items:center;gap:13px;padding:15px 17px;border-radius:14px;
-  border:1px solid var(--line);background:var(--card-2);transition:.35s var(--e)}
-.skill:hover{transform:translateY(-3px);border-color:var(--accent);background:var(--card);box-shadow:var(--sh)}
-.ic{width:42px;height:42px;border-radius:11px;display:grid;place-items:center;flex:none;
-  background:var(--card);border:1px solid var(--line);font-weight:800;font-size:15px;color:var(--accent-ink)}
-.skill .nm{font-weight:650;font-size:15.5px;letter-spacing:-.01em}
-.skill .sub{font-size:12.5px;color:var(--faint);font-family:var(--mono)}
-.yrs{margin-left:auto;font-size:12px;font-family:var(--mono);color:var(--muted);
-  background:var(--card);border:1px solid var(--line);padding:4px 9px;border-radius:7px;flex:none}
-
-.srv{border:1px solid var(--line);border-radius:14px;margin-bottom:11px;overflow:hidden;
-  background:var(--card-2);transition:.35s var(--e)}
-.srv:hover{border-color:var(--accent);background:var(--card);box-shadow:var(--sh)}
-.srvtop{display:flex;align-items:center;gap:15px;padding:17px 18px;width:100%;
-  background:none;border:0;font:inherit;color:inherit;text-align:left;cursor:pointer}
-.sid{font-family:var(--mono);font-size:12px;color:var(--faint);flex:none}
-.srvtop h3{margin:0;font-size:16.5px;font-weight:650;letter-spacing:-.015em;flex:1}
-.plus{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:var(--card);
-  display:grid;place-items:center;flex:none;transition:.35s var(--e)}
-.srv.open .plus{transform:rotate(45deg);background:var(--accent);border-color:var(--accent);color:#fff}
-.plus svg{width:15px;height:15px;stroke:currentColor;stroke-width:2.2;fill:none}
-.srvbody{max-height:0;overflow:hidden;transition:max-height .5s var(--e)}
-.srvbody .in{padding:0 18px 18px 54px;color:var(--muted);font-size:15px}
-@media(max-width:600px){.srvbody .in{padding-left:18px}}
-.srvtags{display:flex;flex-wrap:wrap;gap:6px;margin-top:11px}
-
-.rings{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-@media(max-width:820px){.rings{grid-template-columns:repeat(2,1fr)}}
-.ring{background:var(--card-2);border:1px solid var(--line);border-radius:14px;
-  padding:20px 12px;text-align:center;transition:.35s var(--e)}
-.ring:hover{transform:translateY(-4px);border-color:var(--accent);background:var(--card);box-shadow:var(--sh)}
-.ring svg{width:92px;height:92px;transform:rotate(-90deg)}
-.ring .track{stroke:var(--line)}
-.ring .fill{stroke:var(--accent);stroke-linecap:round;stroke-dasharray:264;stroke-dashoffset:264;
-  transition:stroke-dashoffset 1.3s var(--e)}
-.ring .val{position:relative;margin-top:-58px;margin-bottom:28px;font-size:17px;font-weight:800;letter-spacing:-.02em}
-.ring .nm{font-size:13.5px;font-weight:600}
-.ring .sub{font-size:11.5px;color:var(--faint);font-family:var(--mono);margin-top:1px}
-
-.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}
-@media(max-width:880px){.flow{grid-template-columns:repeat(2,1fr)}}
-.step{background:var(--card-2);border:1px solid var(--line);border-radius:14px;padding:19px 17px;transition:.4s var(--e)}
-.step:hover{transform:translateY(-6px) rotate(-1.2deg);border-color:var(--accent);background:var(--card);box-shadow:var(--sh-lg)}
-.step .no{font-family:var(--mono);font-size:11.5px;color:var(--accent-ink);
-  background:var(--accent-soft);display:inline-block;padding:3px 9px;border-radius:6px;margin-bottom:11px}
-.step h4{margin:0 0 5px;font-size:16px;letter-spacing:-.015em}
-.step p{margin:0;font-size:13.5px;color:var(--muted);line-height:1.5}
-
-.work{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--card);
-  margin-bottom:16px;transition:.4s var(--e)}
-.work:hover{transform:translateY(-4px);box-shadow:var(--sh-lg);border-color:color-mix(in srgb,var(--accent) 45%,var(--line))}
-.wshot{display:block;line-height:0;background:var(--card-2);border-bottom:1px solid var(--line);overflow:hidden}
-.wshot img{width:100%;transition:transform .8s var(--e)}
-.work:hover .wshot img{transform:scale(1.035)}
-.wbody{padding:19px 21px 21px}
-.wtop{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:2px}
-.wtop h3{margin:0;font-size:19px;letter-spacing:-.02em}
-.wtop h3 a:hover{color:var(--accent-ink)}
-.wurl{font-family:var(--mono);font-size:12.5px;color:var(--faint);margin:0 0 12px;word-break:break-all}
-.facts{display:flex;flex-wrap:wrap;gap:8px;padding:11px 13px;background:var(--card-2);
-  border:1px solid var(--line);border-radius:11px;margin-bottom:13px}
-.fact{font-size:12.5px;font-family:var(--mono);color:var(--muted)}
-.fact b{color:var(--ink)}
-.fact+.fact::before{content:'';display:inline-block;width:1px;height:11px;background:var(--line);margin-right:7px;vertical-align:-1px}
-.star{color:#f0a132}
-.ctr{color:var(--muted);font-size:15.3px;margin:0 0 13px}
-.ctr b{color:var(--ink);font-weight:650}
-.tags{display:flex;flex-wrap:wrap;gap:6px}
-.tag{font-size:11.5px;font-family:var(--mono);color:var(--muted);background:var(--card-2);
-  border:1px solid var(--line);padding:4px 9px;border-radius:7px}
-.live{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;font-weight:600;
-  color:var(--accent-ink);margin-top:13px;transition:gap .3s var(--e)}
-.live:hover{gap:11px}
-code{font-family:var(--mono);font-size:.88em;background:var(--card-2);border:1px solid var(--line);
-  padding:1px 5px;border-radius:5px}
-
-.grp{margin:26px 0 14px;font-size:13px;font-family:var(--mono);text-transform:uppercase;letter-spacing:.1em;color:var(--faint);font-weight:700}
-.badge{font-size:12px;font-family:var(--mono);color:var(--accent-ink);background:var(--accent-soft);padding:2px 8px;border-radius:6px}
-.bl{margin:0 0 14px;padding-left:19px;color:var(--muted);font-size:15px}
-.bl li{margin:5px 0;line-height:1.55}
-.bl li::marker{color:var(--accent)}
-.bl b{color:var(--ink);font-weight:650}
-.inl{color:var(--accent-ink);font-weight:600;white-space:nowrap}
-.inl:hover{text-decoration:underline}
-.tli ul{margin:6px 0 0;padding-left:18px;color:var(--muted);font-size:14.3px}
-.tli li{margin:3px 0;line-height:1.55}
-.tli li::marker{color:var(--accent)}
-.tl{position:relative;padding-left:26px}
-.tl::before{content:'';position:absolute;left:6px;top:6px;bottom:6px;width:2px;background:var(--line)}
-.tli{position:relative;padding-bottom:22px}
-.tli:last-child{padding-bottom:0}
-.tli::before{content:'';position:absolute;left:-26px;top:7px;width:14px;height:14px;border-radius:50%;
-  background:var(--card);border:3px solid var(--accent)}
-.tli .when{font-family:var(--mono);font-size:12px;color:var(--faint)}
-.tli h4{margin:1px 0 2px;font-size:16.5px;letter-spacing:-.015em}
-.tli .co{color:var(--accent-ink);font-size:14px;font-weight:600}
-.tli p{margin:5px 0 0;font-size:14.3px;color:var(--muted);line-height:1.55}
-.eduwrap{display:grid;grid-template-columns:repeat(2,1fr);gap:13px;margin-top:6px}
-@media(max-width:760px){.eduwrap{grid-template-columns:1fr}}
-.edu{background:var(--card-2);border:1px solid var(--line);border-radius:13px;padding:16px 17px;transition:.35s var(--e)}
-.edu:hover{transform:translateY(-3px);border-color:var(--accent);background:var(--card)}
-.edu h4{margin:0 0 2px;font-size:15.5px;letter-spacing:-.015em}
-.edu .sch{font-size:13.5px;color:var(--muted)}
-.edu .gr{font-family:var(--mono);font-size:12px;color:var(--accent-ink);
-  background:var(--accent-soft);padding:3px 8px;border-radius:6px;display:inline-block;margin-top:8px}
-
-.faq{border:1px solid var(--line);border-radius:13px;margin-bottom:10px;background:var(--card-2);
-  overflow:hidden;transition:.3s var(--e)}
-.faq:hover{border-color:var(--accent)}
-.faq button{width:100%;display:flex;align-items:center;gap:14px;padding:16px 18px;background:none;
-  border:0;font:inherit;color:inherit;text-align:left;cursor:pointer;font-weight:600;font-size:15.5px}
-.faq .car{margin-left:auto;transition:.4s var(--e);flex:none;color:var(--muted)}
-.faq .car svg{width:16px;height:16px;stroke:currentColor;stroke-width:2;fill:none}
-.faq.open .car{transform:rotate(180deg);color:var(--accent)}
-.faq .ans{max-height:0;overflow:hidden;transition:max-height .45s var(--e)}
-.faq .ans p{margin:0;padding:0 18px 17px;color:var(--muted);font-size:14.6px;line-height:1.6}
-
-.cta{display:grid;grid-template-columns:1.1fr 1fr;gap:26px;align-items:center}
-@media(max-width:760px){.cta{grid-template-columns:1fr}}
-.cta h2{margin:6px 0 10px;font-size:clamp(25px,4vw,36px);letter-spacing:-.03em;line-height:1.14}
-.cta p{margin:0 0 20px;color:var(--muted);font-size:15.5px}
-.clist{display:flex;flex-direction:column;gap:10px}
-.cl{display:flex;align-items:center;gap:13px;padding:14px 16px;border-radius:13px;
-  background:var(--card-2);border:1px solid var(--line);transition:.35s var(--e)}
-.cl:hover{transform:translateX(5px);border-color:var(--accent);background:var(--card);box-shadow:var(--sh)}
-.cl .ci{width:38px;height:38px;border-radius:10px;background:var(--accent-soft);color:var(--accent-ink);
-  display:grid;place-items:center;flex:none}
-.cl .ci svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.8}
-.cl .k{font-size:11.5px;color:var(--faint);font-family:var(--mono)}
-.cl .v{font-size:14.5px;font-weight:600;word-break:break-all}
-
-footer{text-align:center;color:var(--faint);font-size:13.5px;padding:8px 0 0}
-.upd{font-family:var(--mono);font-size:12px;margin-top:5px}
-
-.rv{opacity:0;transform:translateY(30px) scale(.985);filter:blur(8px)}
-.rv.in{opacity:1;transform:none;filter:none;transition:opacity .9s var(--e),transform .9s var(--e),filter .9s var(--e)}
-
-body{font-feature-settings:"ss01","cv11";letter-spacing:-.005em}
-.n,.val,.fact,.yrs,.when,.sid,.no{font-variant-numeric:tabular-nums}
-.kicker,.grp,.srole,.sid,.no,.strip .lbl{letter-spacing:.14em;text-transform:uppercase;font-weight:600}
-.kicker{font-size:11px}.srole{font-size:11px}
-.hero h1,.sechead h2,.stat .n,.bigsay,.cta h2{letter-spacing:-.04em}
-.hero h1{font-weight:700}
-code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
-
-.panel.dark{background:#0a0a0a;border-color:#0a0a0a;color:#fafafa}
-.panel.dark::after{background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.07),transparent 65%)}
-.panel.dark .kicker{background:#18181b;border-color:#27272a;color:#a1a1aa}
-.panel.dark .sechead p{color:#a1a1aa}
-.aigrid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
-@media(max-width:760px){.aigrid{grid-template-columns:1fr}}
-.aic{background:#141416;border:1px solid #27272a;border-radius:15px;padding:20px;transition:.4s var(--e)}
-.aic:hover{border-color:#52525b;background:#18181b;box-shadow:0 22px 50px rgba(0,0,0,.45)}
-.aitop{display:flex;align-items:center;gap:12px;margin-bottom:12px}
-.aiic{width:40px;height:40px;border-radius:11px;background:#fafafa;color:#0a0a0a;display:grid;place-items:center;flex:none}
-.aiic svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linejoin:round}
-.aiprod{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#a1a1aa;font-weight:600}
-.aic h3{margin:1px 0 0;font-size:17px;letter-spacing:-.025em;color:#fafafa}
-.aistat{margin-left:auto;font-size:11.5px;font-weight:600;color:#0a0a0a;background:#fafafa;padding:3px 9px;border-radius:999px;white-space:nowrap;flex:none}
-.aic p{margin:0 0 14px;color:#a1a1aa;font-size:14.6px;line-height:1.6}
-.aic code{background:#27272a;border-color:#3f3f46;color:#e4e4e7}
-.aic .tag{background:#18181b;border-color:#2f2f35;color:#d4d4d8}
-@media(max-width:520px){.aitop{flex-wrap:wrap}.aistat{margin-left:52px}}
-
-::selection{background:#0a0a0a;color:#fff}
-.panel{position:relative}
-.panel::after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;
-  background:radial-gradient(380px circle at var(--mx,50%) var(--my,50%),rgba(0,0,0,.05),transparent 65%);
-  opacity:0;transition:opacity .45s var(--e)}
-.panel:hover::after{opacity:1}
-.hero h1 .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em}
-.hero h1 .w>span{display:inline-block;transform:translateY(110%);transition:transform 1.1s var(--e) .1s}
-.hero h1 .w:nth-of-type(2)>span{transition-delay:.24s}
-.hero.in h1 .w>span,.hero.done h1 .w>span{transform:none}
-.heroimg{clip-path:inset(0 100% 0 0);transition:clip-path 1.3s var(--e)}
-.hero.in .heroimg,.hero.done .heroimg{clip-path:inset(0 0 0 0)}
-.herotext .hi,.herotext .chips,.herotext .hirewrap{opacity:0;transform:translateY(14px);
-  transition:opacity .8s var(--e),transform .8s var(--e)}
-.herotext .chips{transition-delay:.45s}.herotext .hirewrap{transition-delay:.6s}
-.hero.in .herotext>*,.hero.done .herotext>*{opacity:1;transform:none}
-.work .wshot{clip-path:inset(0 0 100% 0);transition:clip-path 1.15s var(--e) .12s}
-.work.in .wshot,.work.done .wshot{clip-path:inset(0 0 0 0)}
-.bigsay em{font-style:normal;color:var(--ink);font-weight:800;
-  background:linear-gradient(transparent 58%,#e4e4e7 58%) no-repeat 0 0/0% 100%;
-  transition:background-size 1.4s var(--e) .4s}
-.in .bigsay em,.done .bigsay em,.bigsay em.lit{background-size:100% 100%}
-.tl::after{content:'';position:absolute;left:6px;top:6px;bottom:6px;width:2px;background:var(--accent);
-  transform-origin:top;transform:scaleY(var(--tlp,0));z-index:0}
-.tli::before{z-index:1;transition:background .4s,transform .4s var(--e)}
-.tli.hit::before{background:var(--accent);transform:scale(1.18)}
-.live{background:linear-gradient(currentColor,currentColor) no-repeat 0 100%/0 1.5px;padding-bottom:2px;
-  transition:gap .3s var(--e),background-size .45s var(--e)}
-.live:hover{background-size:100% 1.5px}
-.inl{text-decoration:underline;text-underline-offset:3px}
-.work,.stat,.ring,.skill{will-change:transform}
-@media (prefers-reduced-motion:reduce){
-  .hero h1 .w>span,.herotext>*{transform:none !important;opacity:1 !important}
-  .heroimg,.work .wshot{clip-path:none !important}
-  .bigsay em{background-size:100% 100% !important}
-  .tl::after{transform:scaleY(1) !important}
-  .rv{filter:none !important}
-}
-@media (prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  *,*::before,*::after{animation-duration:.01ms !important;transition-duration:.01ms !important}
-  .rv{opacity:1;transform:none}
-  .marq{animation:none}
-  .ring .fill{stroke-dashoffset:0 !important}
+/* ABOUT */
+.about-card{background:var(--card);border-radius:24px;box-shadow:var(--sh);display:grid;grid-template-columns:1fr 1fr;overflow:hidden}
+.about-text{padding:48px}
+.about-text p{font-size:15px;color:var(--muted);line-height:1.8;margin-bottom:16px}
+.about-highlights{display:flex;flex-direction:column;gap:10px;margin-top:20px}
+.about-hl{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:500}
+.about-hl::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--ink);flex-shrink:0}
+.about-stats{display:grid;grid-template-columns:1fr 1fr;gap:0;background:var(--accent-soft)}
+.about-stat{padding:40px;text-align:center;background:var(--card);border:1px solid var(--accent-soft)}
+.about-stat .n{font-size:clamp(28px,3.4vw,40px);font-weight:800;letter-spacing:-.03em}
+.about-stat .t{font-size:13px;color:var(--faint);margin-top:4px}
+@media(max-width:760px){
+  .about-card{grid-template-columns:1fr}
+  .about-stats{grid-template-columns:1fr 1fr}
+  .about-text{padding:28px}
 }
 
-/* ================= mobile ================= */
-html{overflow-x:clip}
-code{overflow-wrap:anywhere}
-@media(max-width:980px){
-  /* root cause of sideways scroll: the 1fr track grew to the nav row's min-content width */
-  .shell{grid-template-columns:minmax(0,1fr);padding:12px 12px 48px;gap:14px}
-  .side,.main{min-width:0}
-  /* compact profile header: name on top, actions and nav underneath */
-  .side{display:grid;grid-template-columns:1fr;column-gap:14px;align-items:center;
-        text-align:left;padding:16px 16px 12px}
-  .srole{align-self:end;font-size:10px}
-  .sname{align-self:start;margin:0;font-size:20px}
-  .socials{grid-column:1 / -1;justify-content:flex-start;margin:14px 0 12px}
-  .ctas{grid-column:1 / -1;justify-content:flex-start;margin-bottom:12px}
-  .snav{grid-column:1 / -1;margin:0 -16px;padding:12px 16px 4px;scrollbar-width:none}
-  .snav::-webkit-scrollbar{display:none}
-  .snav a{padding:8px 12px;font-size:13.5px}
-  .snav a svg{width:15px;height:15px}
-}
-@media(max-width:820px){
-  .heroimg{height:340px}
-  .heroimg img{object-position:50% 12%}
-}
-@media(max-width:600px){
-  .pad{padding:18px}
-  .sechead{margin-bottom:16px}
-  .sechead p{font-size:13px}
-  .herotext{padding:22px 18px 24px}
-  .hero h1{font-size:40px}
-  .hi{font-size:14px}
-  .chips{gap:6px 14px;margin-bottom:18px}
-  .strip{padding:12px 16px;gap:12px}
-  .strip .lbl{font-size:10px}
-  .marq span{font-size:14px}
-  .bigsay{font-size:19px;text-align:left}
-  .statrow{gap:10px;margin-top:20px}
-  .stat{padding:14px 12px}
-  .flow{grid-template-columns:1fr}
-  .rings{gap:10px}
-  .ring{padding:16px 8px}
-  .ring svg{width:78px;height:78px}
-  .ring .val{margin-top:-51px;margin-bottom:24px;font-size:15px}
-  .skill{padding:13px 14px;gap:11px}
-  .ic{width:38px;height:38px}
-  .skill .nm{font-size:14.5px}
-  .srvtop{padding:15px 14px;gap:12px}
-  .srvtop h3{font-size:15px}
-  .wbody{padding:16px 16px 18px}
-  .wtop h3{font-size:17.5px}
-  .bl{font-size:14.5px;padding-left:17px}
-  .ctr{font-size:14.5px}
-  .facts{padding:9px 11px}
-  .aic{padding:16px}
-  .aic h3{font-size:16px}
-  .tli h4{font-size:15.5px}
-  .cta h2{font-size:26px}
-  .faq button{font-size:14.5px;padding:14px}
-  .faq .ans p{padding:0 14px 15px}
-  .cl{padding:12px 14px}
-}
-@media(max-width:400px){
-  .ctas .btn{flex:1;justify-content:center}
-  .hirewrap .btn{flex:1;justify-content:center}
-  .statrow{grid-template-columns:1fr 1fr}
-  .stat .n{font-size:22px}
-}
-/* touch: no hover lift that sticks after a tap */
-@media(hover:none){
-  .work:hover,.stat:hover,.skill:hover,.ring:hover,.step:hover,.edu:hover,.cl:hover,.aic:hover{transform:none}
+/* AI SHIPPED */
+.ai-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:900px){.ai-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.ai-grid{grid-template-columns:1fr}}
+.ai-card{background:var(--card);border-radius:var(--r);box-shadow:var(--sh);padding:28px;transition:.35s var(--e);border:1px solid transparent}
+.ai-card:hover{transform:translateY(-6px);box-shadow:0 12px 36px rgba(0,0,0,.1);border-color:rgba(0,0,0,.08)}
+.ai-product{font-size:12px;color:var(--faint);font-weight:500;letter-spacing:.04em;text-transform:uppercase;margin-bottom:6px}
+.ai-card h3{font-size:17px;font-weight:700;margin-bottom:10px;letter-spacing:-.01em}
+.ai-card p{font-size:13.5px;color:var(--muted);line-height:1.6;margin-bottom:14px}
+.ai-tags{display:flex;flex-wrap:wrap;gap:6px}
+.ai-tag{font-size:11px;font-weight:500;padding:4px 10px;border-radius:6px;background:var(--accent-soft);color:var(--muted)}
+
+/* PROJECTS */
+.proj-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+@media(max-width:700px){.proj-grid{grid-template-columns:1fr}}
+.proj-card{background:var(--card);border-radius:var(--r);box-shadow:var(--sh);overflow:hidden;transition:.35s var(--e);border:1px solid transparent}
+.proj-card:hover{transform:translateY(-6px);box-shadow:0 12px 36px rgba(0,0,0,.1);border-color:rgba(0,0,0,.08)}
+.proj-card.featured{grid-column:1/-1}
+.proj-card.featured .proj-shot img{max-height:280px}
+.proj-shot{overflow:hidden;border-bottom:1px solid var(--accent-soft)}
+.proj-shot img{width:100%;object-fit:cover;transition:transform .6s var(--e)}
+.proj-card:hover .proj-shot img{transform:scale(1.03)}
+.proj-body{padding:22px 24px}
+.proj-body h3{font-size:18px;font-weight:700;margin-bottom:4px;letter-spacing:-.01em}
+.proj-meta{font-size:12px;color:var(--faint);margin-bottom:10px}
+.proj-desc{font-size:14px;color:var(--muted);line-height:1.6;margin-bottom:14px}
+.proj-link{font-size:13px;font-weight:600;display:inline-flex;align-items:center;gap:6px;color:var(--ink);transition:gap .3s}
+.proj-link:hover{gap:10px}
+.proj-tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+
+/* SKILLS */
+.skill-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+@media(max-width:860px){.skill-grid{grid-template-columns:repeat(2,1fr)}}
+.skill-card{background:var(--card);border-radius:var(--r);box-shadow:var(--sh);padding:22px;text-align:center;transition:.3s var(--e);border:1px solid transparent}
+.skill-card:hover{transform:translateY(-4px);border-color:rgba(0,0,0,.08)}
+.skill-ic{width:48px;height:48px;border-radius:12px;background:var(--accent-soft);display:grid;place-items:center;margin:0 auto 12px;font-weight:800;font-size:16px;color:var(--ink)}
+.skill-card h4{font-size:14px;font-weight:600;margin-bottom:2px}
+.skill-card .yrs{font-size:12px;color:var(--faint)}
+
+/* CONTACT */
+.contact-card{background:var(--card);border-radius:24px;box-shadow:var(--sh);display:grid;grid-template-columns:1fr 1fr;overflow:hidden}
+.contact-left{padding:48px;background:var(--ink);color:#fff}
+.contact-left h2{font-size:28px;font-weight:700;margin-bottom:8px;letter-spacing:-.02em}
+.contact-left p{font-size:14px;color:rgba(255,255,255,.65);margin-bottom:28px;line-height:1.7}
+.contact-item{display:flex;align-items:center;gap:14px;margin-bottom:18px;font-size:14px}
+.contact-item svg{width:20px;height:20px;stroke:rgba(255,255,255,.5);fill:none;stroke-width:1.8;flex-shrink:0}
+.contact-socials{display:flex;gap:12px;margin-top:28px}
+.contact-socials a{width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.2);display:grid;place-items:center;color:rgba(255,255,255,.7);transition:.3s var(--e)}
+.contact-socials a:hover{background:rgba(255,255,255,.12);color:#fff;transform:translateY(-3px)}
+.contact-socials svg{width:18px;height:18px;fill:currentColor}
+.contact-right{padding:48px;display:flex;flex-direction:column;justify-content:center}
+.contact-right h3{font-size:24px;font-weight:700;margin-bottom:8px;letter-spacing:-.02em}
+.contact-right p{font-size:14px;color:var(--muted);line-height:1.7}
+.contact-cv{margin-top:24px;display:inline-flex;align-items:center;gap:8px;padding:14px 28px;border-radius:999px;background:var(--ink);color:#fff;font-size:14px;font-weight:600;transition:.3s var(--e)}
+.contact-cv:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,0,0,.18)}
+@media(max-width:760px){
+  .contact-card{grid-template-columns:1fr}
+  .contact-left,.contact-right{padding:28px}
 }
 
-
-/* ---- cinematic layer ---- */
-.hero{background:#0a0a0a;border-color:#0a0a0a;color:#fafafa;min-height:min(78vh,640px)}
-.hero::after{background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.06),transparent 65%)}
-.heroimg{position:relative;background:#0a0a0a}
-.heroimg img{animation:kb 22s ease-in-out infinite alternate;transform-origin:50% 30%;filter:saturate(.45) contrast(1.12) brightness(.86)}
-.hero:hover .heroimg img{transform:none}
-@keyframes kb{from{transform:scale(1.02) translate(0,0)}to{transform:scale(1.14) translate(-1.5%,1%)}}
-.heroimg::after{content:'';position:absolute;inset:0;pointer-events:none;
-  background:linear-gradient(90deg,rgba(10,10,10,.35),transparent 30%,transparent 50%,#0a0a0a 99%),linear-gradient(0deg,rgba(10,10,10,.6),transparent 40%)}
-@media(max-width:820px){.heroimg::after{background:linear-gradient(0deg,#0a0a0a 0%,transparent 45%)}}
-.hero .hi{color:#a1a1aa;letter-spacing:.18em;text-transform:uppercase;font-size:12px;font-weight:600}
-.hero h1{font-size:clamp(40px,6.6vw,76px);
-  background:linear-gradient(180deg,#fff 30%,#a1a1aa);-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero h1 .w>span{background:inherit;-webkit-background-clip:text;background-clip:text}
-.hero .chip{color:#d4d4d8}.hero .chip::before{background:#fafafa}
-.hero .btn.solid{background:#fafafa;color:#0a0a0a;border-color:#fafafa}
-.hero .btn.solid:hover{background:#e4e4e7;border-color:#e4e4e7;box-shadow:0 10px 30px rgba(255,255,255,.12)}
-.hero .arrowb{background:#fafafa;color:#0a0a0a}.hero .arrowb:hover{background:#e4e4e7}
-.hero .herotext{position:relative;z-index:1}
-/* film grain over the whole page */
-body::after{content:'';position:fixed;inset:-50%;z-index:150;pointer-events:none;opacity:.07;mix-blend-mode:multiply;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  animation:grain .9s steps(6) infinite}
-@keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-3%,2%)}40%{transform:translate(2%,-3%)}60%{transform:translate(-2%,-1%)}80%{transform:translate(3%,3%)}100%{transform:translate(0,0)}}
-/* opening title card, letterbox curtain */
-#intro{position:fixed;inset:0;z-index:200;display:none;place-items:center;cursor:pointer}
-.intro #intro{display:grid}
-#intro .lb{position:absolute;left:0;right:0;height:50.5%;background:#0a0a0a;transition:transform 1.1s cubic-bezier(.76,0,.24,1)}
-#intro .lb.t{top:0}#intro .lb.b{bottom:0}
-#intro .it{position:relative;text-align:center;color:#fafafa;transition:opacity .5s ease,filter .5s ease}
-#intro .it b{display:block;font-size:clamp(30px,6vw,64px);font-weight:700;letter-spacing:.22em;text-transform:uppercase;
-  padding-left:.22em;animation:track 1.6s cubic-bezier(.16,1,.3,1) both}
-#intro .it small{display:block;margin-top:14px;color:#a1a1aa;font-size:12px;letter-spacing:.32em;text-transform:uppercase;
-  padding-left:.32em;animation:fadeup 1s ease .5s both}
-#intro .it::before,#intro .it::after{content:'';display:block;height:1px;margin:18px auto;background:#3f3f46;width:0;
-  animation:rule 1.2s cubic-bezier(.16,1,.3,1) .2s forwards}
-@keyframes track{from{letter-spacing:.6em;opacity:0;filter:blur(10px)}to{letter-spacing:.22em;opacity:1;filter:none}}
-@keyframes fadeup{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-@keyframes rule{to{width:min(70vw,420px)}}
-#intro.go .it{opacity:0;filter:blur(6px)}
-#intro.go .lb.t{transform:translateY(-100%)}#intro.go .lb.b{transform:translateY(100%)}
-@media (prefers-reduced-motion:reduce){.heroimg img,body::after{animation:none}.intro #intro{display:none}}
+/* FOOTER */
+footer{max-width:1200px;margin:48px auto 0;padding:0 24px 40px;display:flex;align-items:center;justify-content:space-between}
+footer .copy{font-size:13px;color:var(--faint)}
+footer .flinks{display:flex;gap:20px}
+footer .flinks a{font-size:13px;color:var(--faint);font-weight:500;transition:color .2s}
+footer .flinks a:hover{color:var(--ink)}
+@media(max-width:600px){footer{flex-direction:column;gap:12px;text-align:center}}
 </style>
-<noscript><style>
-  .rv{opacity:1 !important;transform:none !important}
-  .srvbody,.faq .ans{max-height:none !important}
-  .ring .fill{stroke-dashoffset:0 !important}
-  .rv{filter:none !important}
-  .heroimg,.work .wshot{clip-path:none !important}
-  .hero h1 .w>span,.herotext>*{transform:none !important;opacity:1 !important}
-  .bigsay em{background-size:100% 100% !important}
-  .tl::after{transform:scaleY(1) !important}
-</style></noscript>
 </head>
 <body>
-<div id="intro" aria-hidden="true"><div class="lb t"></div><div class="lb b"></div><div class="it"><b>Ariful Hoque</b><small>SaaS &amp; AI Engineer &middot; Dhaka</small></div></div>
-<div id="bar"></div>
-<div class="shell">
 
-<aside class="side rv">
-  <div class="srole">Software Engineer II</div>
-  <div class="sname">Ariful Hoque</div>
-  <div class="socials">
-    <a href="https://www.linkedin.com/in/arifulh" rel="noopener" aria-label="LinkedIn" title="LinkedIn">
-      <svg viewBox="0 0 24 24"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05a3.74 3.74 0 0 1 3.37-1.85c3.6 0 4.27 2.37 4.27 5.46zM5.34 7.43a2.07 2.07 0 1 1 0-4.14 2.07 2.07 0 0 1 0 4.14M7.12 20.45H3.55V9h3.57zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0"/></svg></a>
-    <a href="https://github.com/arifulhoque7" rel="noopener" aria-label="GitHub" title="GitHub">
-      <svg viewBox="0 0 24 24"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 0-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2 0-.4-.5-1.6.2-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.6.2 2.8.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.5.4.9 1.1.9 2.3v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3"/></svg></a>
-    <a href="mailto:hoquea57@gmail.com" aria-label="Email" title="Email">
-      <svg viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2m0 4-8 5-8-5V6l8 5 8-5z"/></svg></a>
+<nav>
+  <div class="nav-inner">
+    <a class="nav-logo" href="#">Ariful</a>
+    <div class="nav-links">
+      <a href="#about">About Me</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+      <a class="nav-cta" href="mailto:hoquea57@gmail.com?subject=Work%20enquiry">Hire Me</a>
+    </div>
   </div>
-  <div class="ctas">
-    <a class="btn solid" href="mailto:hoquea57@gmail.com?subject=Work%20enquiry">Hire Me Now</a>
-    <a class="btn ghost" href="#contact">Contact</a>
+</nav>
+
+<section class="hero">
+  <div class="hero-card">
+    <div class="hero-text">
+      <div class="hero-stats">
+        <div><div class="hero-stat-n">5+</div><div class="hero-stat-t">Years Experience</div></div>
+        <div><div class="hero-stat-n">34k+</div><div class="hero-stat-t">Active Installs</div></div>
+      </div>
+      <div class="hero-tags">
+        <span class="hero-tag">AI &amp; LLM</span>
+        <span class="hero-tag">SaaS</span>
+        <span class="hero-tag">Laravel</span>
+        <span class="hero-tag">React</span>
+        <span class="hero-tag">WordPress</span>
+      </div>
+      <h1 class="hero-name">I AM<br>ARIFUL<br>HOQUE</h1>
+      <p class="hero-desc">SaaS and AI engineer. I ship LLM features into production, build multi-tenant platforms from scratch, and own release pipelines end to end.</p>
+      <div class="hero-actions">
+        <a class="hero-btn" href="mailto:hoquea57@gmail.com?subject=Work%20enquiry">Hire Me Now</a>
+        <a class="hero-btn-ghost" href="#projects">View Projects</a>
+      </div>
+    </div>
+    <div class="hero-img">
+      <img src="assets/hero.jpg" alt="Ariful Hoque" width="760" height="1013">
+    </div>
   </div>
-  <nav class="snav" id="snav">
-    <a href="#top" class="on"><svg viewBox="0 0 24 24"><path d="M3 10l9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg>Home</a>
-    <a href="#about"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>About</a>
-    <a href="#ai"><svg viewBox="0 0 24 24"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9z"/></svg>AI Work</a>
-    <a href="#skills"><svg viewBox="0 0 24 24"><path d="M13 2 3 14h8l-1 8 10-12h-8z"/></svg>Skills</a>
-    <a href="#services"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Services</a>
-    <a href="#work"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>Work</a>
-    <a href="#resume"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>Experience</a>
-    <a href="#faq"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.2 9a2.8 2.8 0 0 1 5.5.8c0 1.9-2.7 2.2-2.7 4"/><path d="M12 17.5h.01"/></svg>FAQs</a>
-    <a href="#contact"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4z"/><path d="m4 6 8 6 8-6"/></svg>Contact</a>
-  </nav>
-</aside>
+</section>
 
-<main class="main" id="top">
-
-  <section class="panel hero rv">
-    <div class="heroimg"><img src="assets/hero.jpg" alt="Ariful Hoque" width="760" height="1013"></div>
-    <div class="herotext">
-      <p class="hi">Hey there, I'm</p>
-      <h1><span class="w"><span>Ariful</span></span><br><span class="w"><span>Hoque</span></span></h1>
-      <div class="chips">
-        <span class="chip">AI &amp; LLM Integration</span>
-        <span class="chip">SaaS &amp; Laravel Engineer</span>
-        <span class="chip">Based in Dhaka, Bangladesh</span>
-      </div>
-      <div class="hirewrap">
-        <a class="btn solid" href="mailto:hoquea57@gmail.com?subject=Work%20enquiry">Hire Me Now</a>
-        <a class="arrowb" href="#work" aria-label="See my work"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+<section class="section" id="about">
+  <h2 class="sec-title">About Me</h2>
+  <p class="sec-sub">Building software that ships to real users, from WordPress plugins to multi-tenant SaaS</p>
+  <div class="about-card">
+    <div class="about-text">
+      <p>AI-focused Software Engineer with 5+ years of experience building SaaS platforms and enterprise ERP systems. From WordPress products with 34,000+ active installs to multi-tenant Laravel SaaS built from scratch.</p>
+      <p>Skilled in integrating LLMs into backend systems, leading React design-system revamps of large legacy admin applications, and owning release pipelines end to end.</p>
+      <div class="about-highlights">
+        <div class="about-hl">5+ Years of Experience in Web and SaaS</div>
+        <div class="about-hl">AI and LLM Integration Specialist</div>
+        <div class="about-hl">M.Sc. in CSE at BUET (Ongoing)</div>
+        <div class="about-hl">Strong Communication and Team Collaboration</div>
       </div>
     </div>
-  </section>
-
-  <section class="panel strip rv">
-    <span class="lbl">Shipping on:</span>
-    <div class="track"><div class="marq" aria-hidden="true">
-      <span>OpenAI</span><span>Anthropic Claude</span><span>Google Gemini</span><span>pgvector</span><span>WordPress.org</span><span>Laravel</span><span>React</span><span>WooCommerce</span>
-      <span>Inertia</span><span>Next.js</span><span>GitHub Actions</span><span>Playwright</span>
-      <span>OpenAI</span><span>Anthropic Claude</span><span>Google Gemini</span><span>pgvector</span><span>WordPress.org</span><span>Laravel</span><span>React</span><span>WooCommerce</span>
-      <span>Inertia</span><span>Next.js</span><span>GitHub Actions</span><span>Playwright</span>
-    </div></div>
-  </section>
-
-  <section class="panel pad rv" id="about">
-    <div style="text-align:center;margin-bottom:18px"><span class="kicker">Biography</span></div>
-    <p class="bigsay">SaaS and AI engineer who ships <em>AI into production</em>: LLM features in
-      WordPress plugins running on <em>32,000+ live sites</em>, a RAG retrieval layer on pgvector,
-      and two Laravel SaaS products built from an empty repository.</p>
-    <div class="statrow">
-      <div class="stat rv"><div class="n" data-to="32000" data-suffix="+">0</div><div class="t">Active installs on WordPress.org</div></div>
-      <div class="stat rv"><div class="n" data-to="10000" data-suffix="+">0</div><div class="t">Paying customers served</div></div>
-      <div class="stat rv"><div class="n" data-to="942" data-suffix="">0</div><div class="t">User reviews across my plugins</div></div>
-      <div class="stat rv"><div class="n" data-to="5" data-suffix="+">0</div><div class="t">Years building for the web</div></div>
+    <div class="about-stats">
+      <div class="about-stat"><div class="n">34,000+</div><div class="t">WordPress.org Active Installs</div></div>
+      <div class="about-stat"><div class="n">10,000+</div><div class="t">Paying Customers Served</div></div>
+      <div class="about-stat"><div class="n">69</div><div class="t">Tagged Releases in 12 Months</div></div>
+      <div class="about-stat"><div class="n">5+</div><div class="t">Years Building for the Web</div></div>
     </div>
-  </section>
+  </div>
+</section>
 
-
-  <section class="panel pad rv dark" id="ai">
-    <div class="sechead">
-      <div><span class="kicker">AI focus</span><h2 style="margin-top:9px">AI I Have Shipped to Production</h2></div>
-      <p>Live features used by real customers, not side experiments</p>
+<section class="section" id="ai">
+  <h2 class="sec-title">AI I Have Shipped</h2>
+  <p class="sec-sub">Live features used by real customers, not side experiments</p>
+  <div class="ai-grid">
+    <div class="ai-card">
+      <div class="ai-product">WP User Frontend</div>
+      <h3>AI Form Builder</h3>
+      <p>Describe a form in plain English and get a working post or registration form. Multi-provider layer spanning OpenAI, Claude and Gemini with model selection, temperature control and API key masking.</p>
+      <div class="ai-tags"><span class="ai-tag">OpenAI</span><span class="ai-tag">Claude</span><span class="ai-tag">Gemini</span><span class="ai-tag">React</span></div>
     </div>
-    <div class="aigrid">
-      <article class="aic rv">
-        <div class="aitop"><span class="aiic"><svg viewBox="0 0 24 24"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/></svg></span>
-          <div><div class="aiprod">WP User Frontend</div><h3>AI Form Builder</h3></div><span class="aistat">20,000+ installs</span></div>
-        <p>Describe a form in plain English and get a working post or registration form. One provider layer
-        behind it spans OpenAI, Anthropic Claude and Google Gemini, with model selection, temperature control,
-        token limits, API key masking and connection testing, plus AI integrations for WooCommerce, EDD and
-        The Events Calendar.</p>
-        <div class="tags"><span class="tag">OpenAI</span><span class="tag">Claude</span><span class="tag">Gemini</span><span class="tag">PHP</span><span class="tag">React</span></div>
-      </article>
-      <article class="aic rv">
-        <div class="aitop"><span class="aiic"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg></span>
-          <div><div class="aiprod">weDocs AI SaaS</div><h3>RAG retrieval layer</h3></div><span class="aistat">pgvector</span></div>
-        <p>Moved the docs SaaS onto PostgreSQL with pgvector: per tenant embedding tables, IVFFlat cosine
-        indexes, <code>text-embedding-3-small</code> embeddings, content hash checks that skip re-embedding
-        unchanged documents, and <code>gpt-4o-mini</code> answers grounded in the retrieved context.</p>
-        <div class="tags"><span class="tag">RAG</span><span class="tag">Embeddings</span><span class="tag">pgvector</span><span class="tag">PostgreSQL</span><span class="tag">Laravel</span></div>
-      </article>
-      <article class="aic rv">
-        <div class="aitop"><span class="aiic"><svg viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span>
-          <div><div class="aiprod">TubeOnAI</div><h3>AI content pipeline</h3></div><span class="aistat">Public Developer API</span></div>
-        <p>Video to knowledge pipeline: summaries with detail level and tone modes carried through audio and
-        translation, mind map generation, timestamped transcripts with in app editing, Azure OpenAI alongside
-        bring your own key paths, and GPT-5 model variants, on a queue hardened with Redis locks.</p>
-        <div class="tags"><span class="tag">OpenAI</span><span class="tag">Azure OpenAI</span><span class="tag">Laravel</span><span class="tag">Redis</span></div>
-      </article>
-      <article class="aic rv">
-        <div class="aitop"><span class="aiic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9h10M7 13h6"/></svg></span>
-          <div><div class="aiprod">weDocs</div><h3>AI vision &amp; MCP server</h3></div><span class="aistat">4,000+ installs</span></div>
-        <p>Image analysis with vision models inside the documentation editor, and an MCP server in Pro that lets
-        AI assistants work with the knowledge base.</p>
-        <div class="tags"><span class="tag">Vision models</span><span class="tag">MCP</span><span class="tag">OAuth</span></div>
-      </article>
-      <article class="aic rv">
-        <div class="aitop"><span class="aiic"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M17.5 14v7M14 17.5h7"/></svg></span>
-          <div><div class="aiprod">WP Project Manager</div><h3>AI project &amp; subtask generators</h3></div><span class="aistat">4,000+ installs</span></div>
-        <p>Turn a short brief into a structured project: AI project, chat and subtask generators, with the AI
-        settings screen that configures them.</p>
-        <div class="tags"><span class="tag">LLM</span><span class="tag">PHP</span><span class="tag">React</span></div>
-      </article>
-      <article class="aic rv">
-        <div class="aitop"><span class="aiic"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 14l2 2 4-4"/></svg></span>
-          <div><div class="aiprod">WP ERP Recruitment</div><h3>AI CV analysis interface</h3></div><span class="aistat">React</span></div>
-        <p>The React interface for AI CV analysis with weighted candidate scoring inside the recruitment module.</p>
-        <div class="tags"><span class="tag">React</span><span class="tag">REST API</span></div>
-      </article>
+    <div class="ai-card">
+      <div class="ai-product">weDocs AI SaaS</div>
+      <h3>RAG Retrieval Layer</h3>
+      <p>PostgreSQL with pgvector: per-tenant embedding tables, IVFFlat cosine indexes, content-hash change detection, and chat answers grounded in retrieved context.</p>
+      <div class="ai-tags"><span class="ai-tag">RAG</span><span class="ai-tag">pgvector</span><span class="ai-tag">PostgreSQL</span><span class="ai-tag">Laravel</span></div>
     </div>
-  </section>
-
-  <section class="panel pad rv" id="skills">
-    <div class="sechead">
-      <div><span class="kicker">Work tools</span><h2 style="margin-top:9px">My Technical Skills</h2></div>
-      <p>Daily drivers, with how long I have used each</p>
+    <div class="ai-card">
+      <div class="ai-product">TubeOnAI</div>
+      <h3>AI Content Pipeline</h3>
+      <p>Video to knowledge: summary modes, mind maps, timestamped transcripts, Azure OpenAI with bring-your-own-key, on a Redis-locked job queue.</p>
+      <div class="ai-tags"><span class="ai-tag">OpenAI</span><span class="ai-tag">Azure</span><span class="ai-tag">Redis</span><span class="ai-tag">Laravel</span></div>
     </div>
-    <div class="grid2">
-      <div class="skill rv"><div class="ic">P</div><div><div class="nm">PHP &amp; WordPress</div><div class="sub">plugins, REST, Gutenberg</div></div><span class="yrs">5 yrs</span></div>
-      <div class="skill rv"><div class="ic">L</div><div><div class="nm">Laravel</div><div class="sub">SaaS, APIs, queues</div></div><span class="yrs">5 yrs</span></div>
-      <div class="skill rv"><div class="ic">R</div><div><div class="nm">React</div><div class="sub">admin apps, Inertia</div></div><span class="yrs">4 yrs</span></div>
-      <div class="skill rv"><div class="ic">TS</div><div><div class="nm">JavaScript &amp; TypeScript</div><div class="sub">ES6+, Node.js, Next.js</div></div><span class="yrs">5 yrs</span></div>
-      <div class="skill rv"><div class="ic">W</div><div><div class="nm">WooCommerce</div><div class="sub">integrations, payments</div></div><span class="yrs">3 yrs</span></div>
-      <div class="skill rv"><div class="ic">DB</div><div><div class="nm">MySQL &amp; PostgreSQL</div><div class="sub">schema design, tuning</div></div><span class="yrs">5 yrs</span></div>
-      <div class="skill rv"><div class="ic">CI</div><div><div class="nm">GitHub Actions</div><div class="sub">release pipelines, SVN deploys</div></div><span class="yrs">2 yrs</span></div>
-      <div class="skill rv"><div class="ic">PW</div><div><div class="nm">Playwright</div><div class="sub">end to end suites in CI</div></div><span class="yrs">2 yrs</span></div>
+    <div class="ai-card">
+      <div class="ai-product">weDocs</div>
+      <h3>AI Vision &amp; MCP</h3>
+      <p>Image analysis with vision models inside the documentation editor, and an MCP server that lets AI assistants work with the knowledge base.</p>
+      <div class="ai-tags"><span class="ai-tag">Vision</span><span class="ai-tag">MCP</span><span class="ai-tag">OAuth</span></div>
     </div>
-  </section>
-
-  <section class="panel pad rv" id="services">
-    <div class="sechead">
-      <div><span class="kicker">Our services</span><h2 style="margin-top:9px">What I Do</h2></div>
-      <p>Tap a row to expand</p>
+    <div class="ai-card">
+      <div class="ai-product">WP Project Manager</div>
+      <h3>AI Project Generator</h3>
+      <p>Turn a short brief into a structured project with AI project, chat and subtask generators.</p>
+      <div class="ai-tags"><span class="ai-tag">LLM</span><span class="ai-tag">PHP</span><span class="ai-tag">React</span></div>
     </div>
-    <div class="srv open">
-      <button class="srvtop" aria-expanded="true"><span class="sid">[001]</span><h3>AI &amp; LLM Integration</h3><span class="plus"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></button>
-      <div class="srvbody"><div class="in">
-        LLM features built into real products: natural language generation behind one provider layer
-        (OpenAI, Anthropic Claude, Google Gemini), retrieval augmented answers on pgvector, vision model
-        analysis, and the settings, key handling and plan gating that make them safe to ship.
-        <div class="srvtags"><span class="tag">OpenAI</span><span class="tag">Claude</span><span class="tag">Gemini</span><span class="tag">RAG</span><span class="tag">pgvector</span></div>
-      </div></div>
+    <div class="ai-card">
+      <div class="ai-product">WP ERP Recruitment</div>
+      <h3>AI CV Analysis</h3>
+      <p>React interface for AI CV analysis with weighted candidate scoring inside the recruitment module.</p>
+      <div class="ai-tags"><span class="ai-tag">React</span><span class="ai-tag">REST API</span></div>
     </div>
-    <div class="srv">
-      <button class="srvtop" aria-expanded="false"><span class="sid">[002]</span><h3>WordPress Plugin Development</h3><span class="plus"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></button>
-      <div class="srvbody"><div class="in">
-        Plugins built to WordPress.org standards: REST endpoints with real permission checks, Gutenberg
-        blocks, React admin screens, internationalisation with RTL, and a release pipeline that publishes
-        to the plugin repository. I have taken a plugin from first commit through the WordPress.org review
-        process to publication on my own.
-        <div class="srvtags"><span class="tag">PHP</span><span class="tag">REST API</span><span class="tag">React</span><span class="tag">Gutenberg</span><span class="tag">PHPCS</span></div>
-      </div></div>
-    </div>
-    <div class="srv">
-      <button class="srvtop" aria-expanded="false"><span class="sid">[003]</span><h3>WooCommerce &amp; Store Integrations</h3><span class="plus"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></button>
-      <div class="srvbody"><div class="in">
-        Checkout, subscription and payment flows wired into WooCommerce, Easy Digital Downloads and
-        PayPal, including recurring payments, coupon tracking, invoice emails and plan gating.
-        <div class="srvtags"><span class="tag">WooCommerce</span><span class="tag">EDD</span><span class="tag">PayPal</span><span class="tag">Subscriptions</span></div>
-      </div></div>
-    </div>
-    <div class="srv">
-      <button class="srvtop" aria-expanded="false"><span class="sid">[004]</span><h3>Laravel SaaS Development</h3><span class="plus"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></button>
-      <div class="srvbody"><div class="in">
-        Multi tenant applications from an empty repository to production: tenancy and subdomain
-        resolution, plan gating with usage metering, queued jobs and exports, and deployment on Laravel
-        Forge. Two of these are live right now.
-        <div class="srvtags"><span class="tag">Laravel</span><span class="tag">Inertia</span><span class="tag">React</span><span class="tag">Queues</span><span class="tag">Forge</span></div>
-      </div></div>
-    </div>
-    <div class="srv">
-      <button class="srvtop" aria-expanded="false"><span class="sid">[005]</span><h3>UI Rebuilds &amp; Performance</h3><span class="plus"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></button>
-      <div class="srvbody"><div class="in">
-        Legacy interfaces moved onto React and a shared design system, with dark mode, RTL and
-        accessibility passes. On the backend I profile and remove hot spots, such as replacing a
-        per-day loop with a single query.
-        <div class="srvtags"><span class="tag">React</span><span class="tag">Design system</span><span class="tag">RTL / i18n</span><span class="tag">Profiling</span></div>
-      </div></div>
-    </div>
-  </section>
+  </div>
+</section>
 
-  <section class="panel pad rv">
-    <div class="sechead">
-      <div><span class="kicker">Live ratings</span><h2 style="margin-top:9px">How My Plugins Score</h2></div>
-      <p>User ratings from the WordPress.org plugin API</p>
-    </div>
-    <div class="rings">
-      <div class="ring rv"><svg viewBox="0 0 100 100"><circle class="track" cx="50" cy="50" r="42" fill="none" stroke-width="8"/><circle class="fill" cx="50" cy="50" r="42" fill="none" stroke-width="8" data-pct="92"/></svg><div class="val">4.6</div><div class="nm">weDocs</div><div class="sub">68 reviews</div></div>
-      <div class="ring rv"><svg viewBox="0 0 100 100"><circle class="track" cx="50" cy="50" r="42" fill="none" stroke-width="8"/><circle class="fill" cx="50" cy="50" r="42" fill="none" stroke-width="8" data-pct="88"/></svg><div class="val">4.4</div><div class="nm">WP ERP</div><div class="sub">149 reviews</div></div>
-      <div class="ring rv"><svg viewBox="0 0 100 100"><circle class="track" cx="50" cy="50" r="42" fill="none" stroke-width="8"/><circle class="fill" cx="50" cy="50" r="42" fill="none" stroke-width="8" data-pct="82"/></svg><div class="val">4.1</div><div class="nm">WP User Frontend</div><div class="sub">535 reviews</div></div>
-      <div class="ring rv"><svg viewBox="0 0 100 100"><circle class="track" cx="50" cy="50" r="42" fill="none" stroke-width="8"/><circle class="fill" cx="50" cy="50" r="42" fill="none" stroke-width="8" data-pct="76"/></svg><div class="val">3.8</div><div class="nm">Project Manager</div><div class="sub">187 reviews</div></div>
-    </div>
-  </section>
+<section class="section" id="projects">
+  <h2 class="sec-title">Selected Projects</h2>
+  <p class="sec-sub">Live and public. Install counts and ratings from the WordPress.org API</p>
+  <div class="proj-grid">
 
-  <section class="panel pad rv">
-    <div class="sechead"><div><span class="kicker">Working process</span><h2 style="margin-top:9px">How I Work</h2></div></div>
-    <div class="flow">
-      <div class="step rv"><span class="no">[001]</span><h4>Scope</h4><p>Work out what the client actually needs and what done looks like, before any code.</p></div>
-      <div class="step rv"><span class="no">[002]</span><h4>Build</h4><p>Ship in small reviewable pieces, following the platform's own coding standards.</p></div>
-      <div class="step rv"><span class="no">[003]</span><h4>Test</h4><p>Automated end to end runs in CI, plus a security pass over permissions and inputs.</p></div>
-      <div class="step rv"><span class="no">[004]</span><h4>Release</h4><p>Tagged release through a pipeline, with a changelog and a rollback path.</p></div>
-    </div>
-  </section>
-
-  <section class="panel pad rv" id="work">
-    <div class="sechead">
-      <div><span class="kicker">Featured work</span><h2 style="margin-top:9px">My Work Showcase</h2></div>
-      <p>Live and public. Install counts and ratings from the WordPress.org API</p>
-    </div>
-
-    <h3 class="grp" style="margin-top:4px">WordPress plugins at weDevs</h3>
-
-    <article class="work rv">
-      <a class="wshot" href="https://wordpress.org/plugins/wp-user-frontend/" rel="noopener"><img src="assets/wp-user-frontend-banner.jpg" alt="WP User Frontend" loading="lazy" width="772" height="250"></a>
-      <div class="wbody">
-        <div class="wtop"><h3><a href="https://wordpress.org/plugins/wp-user-frontend/" rel="noopener">WP User Frontend</a></h3></div>
-        <p class="wurl">wordpress.org/plugins/wp-user-frontend</p>
-        <div class="facts"><span class="fact"><b>20,000+</b> installs</span><span class="fact"><span class="star">&#9733;</span> <b>4.1</b>/5 from 537</span><span class="fact">v<b>4.3.16</b></span></div>
-        <p class="ctr"><b>What I built:</b></p>
-        <ul class="bl">
-          <li>The AI Form Builder, from the ground up: natural language generation of post and registration forms, a predefined template library, and a multi provider layer spanning OpenAI, Anthropic Claude and Google Gemini with model selection, temperature control and API key masking.</li>
-          <li>All ten post and registration templates, redesigned against Figma, and the React settings screen and form builder for the upcoming 5.0 release.</li>
-          <li>A hook based User Directory with six layouts in Pro. Faceted filtering, member tags and shareable filtered URLs come with 5.0.</li>
-          <li>Seven login form layouts, the SEO Settings module, recurring payments, paid guest posts and invoice emails.</li>
-          <li>Hardened Stripe and PayPal payments for the December 2026 security release: rate limits and server side checkout checks.</li>
-          <li>The GitHub Actions pipeline that publishes every tagged release to the WordPress.org SVN repository.</li>
-        </ul>
-        <div class="tags"><span class="tag">PHP</span><span class="tag">React</span><span class="tag">Tailwind</span><span class="tag">WooCommerce</span><span class="tag">LLM APIs</span></div>
-        <a class="live" href="https://wordpress.org/plugins/wp-user-frontend/" rel="noopener">See it live &rarr;</a>
-      </div>
-    </article>
-
-    <article class="work rv">
-      <a class="wshot" href="https://wordpress.org/plugins/erp/" rel="noopener"><img src="assets/erp-banner.jpg" alt="WP ERP" loading="lazy" width="772" height="250"></a>
-      <div class="wbody">
-        <div class="wtop"><h3><a href="https://wordpress.org/plugins/erp/" rel="noopener">WP ERP</a></h3></div>
-        <p class="wurl">wordpress.org/plugins/erp</p>
-        <div class="facts"><span class="fact"><b>4,000+</b> installs</span><span class="fact"><span class="star">&#9733;</span> <b>4.4</b>/5 from 149</span><span class="fact">v<b>2.1.1</b></span></div>
-        <p class="ctr"><b>What I built:</b></p>
-        <ul class="bl">
-          <li>Rebuilt the HRM admin from Vue to React on a new <code>erp/v2</code> REST API: employee profile, leave, payroll, recruitment, org chart and a custom field builder.</li>
-          <li>Took the HR Frontend employee self service module to 100% React, then extended it with documents, a permissions UI, head count reporting and termination and rehire flows.</li>
-          <li>The React CV analysis interface in recruitment, plus dark mode, Arabic RTL, skeleton loading and accessibility passes.</li>
-          <li>A one command Vue and React release build that refuses to deploy unless every bundle compiles.</li>
-        </ul>
-        <div class="tags"><span class="tag">PHP</span><span class="tag">React</span><span class="tag">REST API</span><span class="tag">Vue</span><span class="tag">RTL / i18n</span></div>
-        <a class="live" href="https://wordpress.org/plugins/erp/" rel="noopener">See it live &rarr;</a>
-      </div>
-    </article>
-
-    <article class="work rv">
-      <a class="wshot" href="https://wordpress.org/plugins/wedevs-project-manager/" rel="noopener"><img src="assets/wedevs-project-manager-banner.jpg" alt="WP Project Manager" loading="lazy" width="772" height="250"></a>
-      <div class="wbody">
-        <div class="wtop"><h3><a href="https://wordpress.org/plugins/wedevs-project-manager/" rel="noopener">WP Project Manager</a></h3></div>
-        <p class="wurl">wordpress.org/plugins/wedevs-project-manager</p>
-        <div class="facts"><span class="fact"><b>4,000+</b> installs</span><span class="fact"><span class="star">&#9733;</span> <b>3.8</b>/5 from 187</span><span class="fact">v<b>4.2.0</b></span></div>
-        <p class="ctr"><b>What I built:</b></p>
-        <ul class="bl">
-          <li>Restyled Kanban, Gantt, task detail and role scoped dashboards onto a shared design system, and moved Kanban from Pro into the free core.</li>
-          <li>An AI project, chat and subtask generator.</li>
-          <li>GitHub two way sync, the Kanboard Pro module and a Summary Reports overhaul.</li>
-          <li>Security fixes: a SQL injection in the task query and a sensitive data exposure in the <code>/pm/v2/users</code> endpoint, then the 4.2.0 security release for project access and private tasks.</li>
-        </ul>
-        <div class="tags"><span class="tag">PHP</span><span class="tag">React</span><span class="tag">Design system</span><span class="tag">AI</span><span class="tag">Security</span></div>
-        <a class="live" href="https://wordpress.org/plugins/wedevs-project-manager/" rel="noopener">See it live &rarr;</a>
-      </div>
-    </article>
-
-    <article class="work rv">
-      <a class="wshot" href="https://wordpress.org/plugins/wedocs/" rel="noopener"><img src="assets/wedocs-banner.jpg" alt="weDocs" loading="lazy" width="772" height="250"></a>
-      <div class="wbody">
-        <div class="wtop"><h3><a href="https://wordpress.org/plugins/wedocs/" rel="noopener">weDocs</a></h3></div>
-        <p class="wurl">wordpress.org/plugins/wedocs</p>
-        <div class="facts"><span class="fact"><b>4,000+</b> installs</span><span class="fact"><span class="star">&#9733;</span> <b>4.6</b>/5 from 69</span><span class="fact">v<b>2.6.5</b></span></div>
-        <p class="ctr"><b>What I built:</b></p>
-        <ul class="bl">
-          <li>A seven level drag and drop documentation hierarchy, a search modal, a print block and social sharing.</li>
-          <li>Vision model image analysis, the MCP server in Pro, a FAQ section with its shortcode, selectable docs URL structures, GDPR handling and an admin analytics dashboard.</li>
-          <li>The retrieval layer for the weDocs AI SaaS: a migration to PostgreSQL with pgvector, per tenant embedding tables with IVFFlat cosine indexes, content hash change detection to skip re-embedding, and chat answers grounded in the retrieved context.</li>
-        </ul>
-        <div class="tags"><span class="tag">PHP</span><span class="tag">React</span><span class="tag">PostgreSQL</span><span class="tag">pgvector</span><span class="tag">RAG</span></div>
-        <a class="live" href="https://wordpress.org/plugins/wedocs/" rel="noopener">See it live &rarr;</a>
-      </div>
-    </article>
-
-    <article class="work rv">
-      <a class="wshot" href="https://wordpress.org/plugins/flyhr/" rel="noopener"><img src="assets/flyhr-banner.jpg" alt="FlyHR" loading="lazy" width="772" height="250"></a>
-      <div class="wbody">
-        <div class="wtop"><h3><a href="https://wordpress.org/plugins/flyhr/" rel="noopener">FlyHR</a></h3><span class="badge">built solo</span></div>
-        <p class="wurl">wordpress.org/plugins/flyhr</p>
-        <div class="facts"><span class="fact">v<b>1.0.1</b></span><span class="fact">published <b>August 2026</b></span></div>
-        <p class="ctr"><b>What I built:</b> the whole plugin, from the empty repository to publication.</p>
-        <ul class="bl">
-          <li>A dependency injection container and REST foundation, employees, departments, designations, financial years and holidays.</li>
-          <li>A leave engine with policies, an entitlement ledger and background processing, all behind a single React admin app.</li>
-          <li>An MCP server, in free and Pro, that lets AI assistants work with HR data.</li>
-          <li>A Playwright end to end suite and PHPCS in CI, then two WordPress.org review rounds handled on my own through to approval.</li>
-        </ul>
-        <div class="tags"><span class="tag">PHP</span><span class="tag">React</span><span class="tag">Playwright</span><span class="tag">CI / CD</span></div>
-        <a class="live" href="https://wordpress.org/plugins/flyhr/" rel="noopener">See it live &rarr;</a>
-      </div>
-    </article>
-
-    <article class="work rv">
-      <div class="wbody">
-        <div class="wtop"><h3>Release engineering</h3><span class="badge">across the plugin line</span></div>
-        <div class="facts"><span class="fact"><b>77</b> of <b>145</b> tagged releases cut by me in 12 months</span></div>
-        <ul class="bl">
-          <li>Every WP User Frontend and WP Project Manager release, free and pro, since June 2026, and most weDocs releases.</li>
-          <li>Built the pipelines that ship them: a GitHub Actions deploy to the WordPress.org SVN repository, plan zip builds with artifact verification, and Playwright suites sharded across CI matrix jobs.</li>
-        </ul>
-        <div class="tags"><span class="tag">GitHub Actions</span><span class="tag">SVN</span><span class="tag">Playwright</span><span class="tag">CI / CD</span></div>
-      </div>
-    </article>
-
-    <h3 class="grp">SaaS products, built from scratch</h3>
-
-    <article class="work rv">
-      <a class="wshot" href="https://sellbuddy.co/" rel="noopener"><img src="assets/sellbuddy-shot.jpg" alt="Sellbuddy home page" loading="lazy" width="900" height="749"></a>
-      <div class="wbody">
-        <div class="wtop"><h3><a href="https://sellbuddy.co/" rel="noopener">Sellbuddy</a></h3></div>
-        <p class="wurl">sellbuddy.co</p>
-        <p class="ctr"><b>What I built:</b> a multi tenant commerce platform where every seller gets a storefront on their own subdomain.</p>
-        <ul class="bl">
-          <li>Subdomain shop resolution, a template registry and theme resolver, and a full storefront section editor.</li>
-          <li>A media library, per shop localisation with RTL, and Laravel Forge deployment.</li>
-        </ul>
-        <div class="tags"><span class="tag">Laravel 12</span><span class="tag">Inertia</span><span class="tag">React</span><span class="tag">MySQL</span><span class="tag">Forge</span></div>
-        <a class="live" href="https://sellbuddy.co/" rel="noopener">See it live &rarr;</a>
-      </div>
-    </article>
-
-    <article class="work rv">
-      <a class="wshot" href="https://flyforms.co/" rel="noopener"><img src="assets/flyforms-shot.jpg" alt="FlyForms home page" loading="lazy" width="900" height="749"></a>
-      <div class="wbody">
-        <div class="wtop"><h3><a href="https://flyforms.co/" rel="noopener">FlyForms</a></h3></div>
-        <p class="wurl">flyforms.co</p>
-        <p class="ctr"><b>What I built:</b> the original drag and drop form builder SaaS, end to end.</p>
-        <ul class="bl">
-          <li>Workspace and organisation tenancy, plan gated routes with usage metering.</li>
-          <li>The builder, a conditional logic engine, and a respondent runtime with validation and anti spam.</li>
-          <li>Response analytics with queued exports, a template gallery and embeddable forms.</li>
-        </ul>
-        <div class="tags"><span class="tag">Laravel</span><span class="tag">Inertia</span><span class="tag">React</span><span class="tag">TypeScript</span><span class="tag">Queues</span></div>
-        <a class="live" href="https://flyforms.co/" rel="noopener">See it live &rarr;</a>
-      </div>
-    </article>
-
-    <h3 class="grp">Earlier roles and client work</h3>
-
-    <article class="work rv">
-      <div class="wbody">
-        <div class="wtop"><h3><a href="https://tubeonai.com/" rel="noopener">TubeOnAI</a></h3><span class="badge">Senior Full Stack Developer</span></div>
-        <p class="wurl">tubeonai.com &middot; Feb 2025 to Aug 2025, part-time from April</p>
-        <ul class="bl">
-          <li>Redesigned the backend architecture and REST APIs of an AI video summarisation platform, rebuilding the user endpoints in a dedicated API-optimization pass, and shipped a public Developer API.</li>
-          <li>Built the summary engine's detail level and tone modes across summaries, audio and translation, plus mind map generation and timestamped transcripts with in app editing.</li>
-          <li>Ingestion through yt-dlp and a scraper with transcript fallback, and Azure OpenAI alongside bring your own key paths.</li>
-          <li>Hardened the job queue with Redis locks and background multi video processing, and added Grafana metrics.</li>
-        </ul>
-        <div class="tags"><span class="tag">Laravel</span><span class="tag">Next.js</span><span class="tag">Redis</span><span class="tag">OpenAI</span><span class="tag">Grafana</span></div>
-        <a class="live" href="https://tubeonai.com/" rel="noopener">See it live &rarr;</a>
-      </div>
-    </article>
-
-    <article class="work rv">
-      <div class="wbody">
-        <div class="wtop"><h3><a href="https://nextbit.io/" rel="noopener">Nextbit Technologies</a></h3><span class="badge">Software Engineer</span></div>
-        <p class="wurl">nextbit.io &middot; Aug 2024 to Jan 2025</p>
-        <p class="ctr">A Sydney based software studio building commerce platforms, apps and its own SaaS products.</p>
-        <ul class="bl">
-          <li>Built WCStudio, a SaaS for building and hosting WordPress websites, from scratch in Laravel: snapshot management, server configuration and server management comparable to FlyWP and XCloud.</li>
-          <li>Integrated Next.js frontends with Laravel backends across client projects.</li>
-        </ul>
-        <div class="tags"><span class="tag">Laravel</span><span class="tag">Next.js</span><span class="tag">WordPress</span><span class="tag">Server automation</span></div>
-      </div>
-    </article>
-
-    <article class="work rv">
-      <div class="wbody">
-        <div class="wtop"><h3><a href="https://bdtask.com/" rel="noopener">Bdtask</a></h3><span class="badge">PHP Developer</span></div>
-        <p class="wurl">bdtask.com &middot; Sep 2022 to Jul 2024</p>
-        <p class="ctr">Customised and shipped seven white label enterprise products for overseas clients, rebuilding commercial Laravel and CodeIgniter platforms around each client's operation.</p>
-        <ul class="bl">
-          <li><b>Hospital and clinic system</b> for Lavender World Medical Clinics, Saudi Arabia, delivered over 15 months: Arabic RTL, branch scoped accounts, asset accounting, scheduled jobs, medical notes and reporting. <a class="inl" href="https://hospital.bdtask-demo.com/login" rel="noopener">Base product</a></li>
-          <li><b>GOLD Business ERP</b> with production and CRM modules and real time gold price integration for retail pricing. <a class="inl" href="https://golddemo.bdtask-demoserver.com/login" rel="noopener">Live demo</a></li>
-          <li><b>Restaurant and POS</b> across three deployments (Restora POS, Al Kebab and a Laravel rebuild): chart of accounts, voucher approvals, Excel exports, full Arabic and RTL. <a class="inl" href="https://codecanyon.net/item/bhojon-best-restaurant-management-software-with-restaurant-website/23525997" rel="noopener">Base product</a></li>
-          <li><b>Bus reservation and ticketing</b>: payment handling, ticket date logic and multilingual support. <a class="inl" href="https://codecanyon.net/item/bus365-bus-reservation-system-with-website/20891350" rel="noopener">Base product</a></li>
-          <li><b>Multi branch hotel accounts</b> with branch to main server synchronisation.</li>
-        </ul>
-        <div class="tags"><span class="tag">PHP</span><span class="tag">Laravel</span><span class="tag">CodeIgniter</span><span class="tag">MySQL</span><span class="tag">Arabic RTL</span></div>
-      </div>
-    </article>
-
-    <article class="work rv">
-      <div class="wbody">
-        <div class="wtop"><h3><a href="https://appatlantis.tech/" rel="noopener">App Atlantis</a> and <a href="https://drawhousedesign.com/" rel="noopener">Drawhouse Dhaka</a></h3></div>
-        <p class="wurl">Jan 2021 to Aug 2022</p>
-        <ul class="bl">
-          <li>Progressed across four consecutive terms: web developer intern at App Atlantis, intern then junior full stack engineer at Drawhouse, then web application developer at App Atlantis.</li>
-          <li>Delivered full stack features with Laravel and React across ERP, POS, accounts and reporting systems.</li>
-          <li>Reworked the reporting dashboards, cutting manual processing time by 25%.</li>
-        </ul>
-        <div class="tags"><span class="tag">Laravel</span><span class="tag">React</span><span class="tag">MySQL</span><span class="tag">SQL Server</span></div>
-      </div>
-    </article>
-  </section>
-
-  <section class="panel pad rv" id="resume">
-    <div class="sechead"><div><span class="kicker">Resume</span><h2 style="margin-top:9px">Experience &amp; Education</h2></div></div>
-    <div class="tl">
-      <div class="tli rv"><div class="when">Mar 2026 to Present &middot; Full-time</div><h4>Software Engineer II</h4><div class="co">weDevs, Dhaka</div>
-        <ul><li>Own the AI layer across the weDevs product line and lead the React modernisation of its WordPress products, at 32,000+ installs and 10,000+ paying customers.</li>
-        <li>Built two Laravel SaaS products from scratch, Sellbuddy and the original FlyForms, and took FlyHR solo through WordPress.org review to publication.</li>
-        <li>Own release engineering: 77 of 145 tagged releases in 12 months, and the pipelines behind them.</li></ul></div>
-      <div class="tli rv"><div class="when">Apr 2025 to Feb 2026 &middot; Full-time</div><h4>Software Engineer</h4><div class="co">weDevs, Dhaka</div>
-        <ul><li>Built the AI Form Builder in WP User Frontend and its multi provider LLM layer.</li>
-        <li>Built the weDocs AI SaaS retrieval layer on PostgreSQL and pgvector.</li>
-        <li>Patched a SQL injection, a sensitive data exposure, a broken access control and a capability check flaw across the suite.</li></ul></div>
-      <div class="tli rv"><div class="when">Feb 2025 to Aug 2025 &middot; Part-time from April</div><h4>Senior Full Stack Developer</h4><div class="co">TubeOnAI</div>
-        <ul><li>Redesigned the backend and REST APIs, and built the AI content pipeline.</li></ul></div>
-      <div class="tli rv"><div class="when">Aug 2024 to Jan 2025 &middot; Full-time</div><h4>Software Engineer</h4><div class="co">Nextbit Technologies</div>
-        <ul><li>Built WCStudio, a Laravel SaaS for building and hosting WordPress sites, with server management comparable to FlyWP and XCloud.</li></ul></div>
-      <div class="tli rv"><div class="when">Sep 2022 to Jul 2024 &middot; Full-time</div><h4>PHP Developer</h4><div class="co">Bdtask</div>
-        <ul><li>Customised and shipped seven white label enterprise products for overseas clients: hospital, gold retail ERP, restaurant POS, bus ticketing and hotel accounts.</li></ul></div>
-      <div class="tli rv"><div class="when">Jan 2021 to Aug 2022</div><h4>Intern to Web Application Developer</h4><div class="co">App Atlantis and Drawhouse Dhaka</div>
-        <ul><li>Four consecutive terms. Laravel and React features across ERP, POS, accounts and reporting; cut manual report processing time by 25%.</li></ul></div>
-    </div>
-    <h3 style="margin:26px 0 12px;font-size:17px;letter-spacing:-.02em">Education</h3>
-    <div class="eduwrap">
-      <div class="edu rv"><h4>M.Sc. in Computer Science &amp; Engineering</h4><div class="sch">Bangladesh University of Engineering and Technology (BUET)</div><span class="gr">Ongoing, from July 2023</span></div>
-      <div class="edu rv"><h4>B.Sc. in Computer Science &amp; Engineering</h4><div class="sch">BRAC University, 2017 to 2021</div><span class="gr">CGPA 3.66 / 4.00</span></div>
-      <div class="edu rv"><h4>Higher Secondary Certificate</h4><div class="sch">Tejgaon College, Dhaka, 2016</div><span class="gr">GPA 5.00 / 5.00</span></div>
-      <div class="edu rv"><h4>Secondary School Certificate</h4><div class="sch">Bangladesh International School &amp; College, Riyadh, 2014</div><span class="gr">GPA 4.75 / 5.00</span></div>
-    </div>
-  </section>
-
-  <section class="panel pad rv" id="faq">
-    <div class="sechead"><div><span class="kicker">Question &amp; answer</span><h2 style="margin-top:9px">Frequently Asked Questions</h2></div></div>
-    <div class="faq open">
-      <button aria-expanded="true">Are you available for new work?<span class="car"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></span></button>
-      <div class="ans"><p>Yes. I am open to remote roles and project work. Email me at
-        <a href="mailto:hoquea57@gmail.com" style="color:var(--accent-ink);font-weight:600">hoquea57@gmail.com</a>
-        and I will reply with availability.</p></div>
-    </div>
-    <div class="faq">
-      <button aria-expanded="false">Can I verify the numbers on this page?<span class="car"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></span></button>
-      <div class="ans"><p>Every install count, rating and version here comes from the public WordPress.org
-        plugin API, and each project links to its own page so you can check it yourself. My commit history
-        is public at <a href="https://github.com/arifulhoque7" rel="noopener" style="color:var(--accent-ink);font-weight:600">github.com/arifulhoque7</a>.</p></div>
-    </div>
-    <div class="faq">
-      <button aria-expanded="false">Do you work with WooCommerce and page builders?<span class="car"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></span></button>
-      <div class="ans"><p>Yes for WooCommerce: I have built checkout, subscription and payment integrations
-        against it, along with Easy Digital Downloads and PayPal. With page builders my experience is
-        compatibility and performance work on Elementor inside a plugin, rather than building client sites
-        in it, and I am happy to say so up front.</p></div>
-    </div>
-    <div class="faq">
-      <button aria-expanded="false">What timezone are you in?<span class="car"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></span></button>
-      <div class="ans"><p>Dhaka, Bangladesh, which is UTC+6. I have worked with distributed teams and can
-        overlap with European and US mornings when a role needs it.</p></div>
-    </div>
-  </section>
-
-  <section class="panel pad rv" id="contact">
-    <div class="cta">
-      <div>
-        <span class="kicker">Contact</span>
-        <h2>Have a project in mind? Let's get to work.</h2>
-        <p>The quickest way to reach me is email. I read everything and reply.</p>
-        <a class="btn solid" href="mailto:hoquea57@gmail.com?subject=Work%20enquiry">Send me an email</a>
-      </div>
-      <div class="clist">
-        <a class="cl" href="mailto:hoquea57@gmail.com">
-          <span class="ci"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 7 10-7"/></svg></span>
-          <span><span class="k">EMAIL</span><br><span class="v">hoquea57@gmail.com</span></span></a>
-        <a class="cl" href="https://www.linkedin.com/in/arifulh" rel="noopener">
-          <span class="ci"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 11v6M8 7.5v.01M12 17v-4a2 2 0 0 1 4 0v4"/></svg></span>
-          <span><span class="k">LINKEDIN</span><br><span class="v">linkedin.com/in/arifulh</span></span></a>
-        <a class="cl" href="https://github.com/arifulhoque7" rel="noopener">
-          <span class="ci"><svg viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.9a3.4 3.4 0 0 0-1-2.6c3-.3 6.2-1.5 6.2-6.7A5.2 5.2 0 0 0 20 5.2 4.9 4.9 0 0 0 19.9 1.6S18.7 1.3 16 3.1a13.4 13.4 0 0 0-7 0C6.3 1.3 5.1 1.6 5.1 1.6A4.9 4.9 0 0 0 5 5.2 5.2 5.2 0 0 0 3.6 8.8c0 5.2 3.2 6.4 6.2 6.7a3.4 3.4 0 0 0-1 2.6V22"/></svg></span>
-          <span><span class="k">GITHUB</span><br><span class="v">github.com/arifulhoque7</span></span></a>
-        <div class="cl" style="cursor:default">
-          <span class="ci"><svg viewBox="0 0 24 24"><path d="M21 10c0 6-9 12-9 12s-9-6-9-12a9 9 0 0 1 18 0"/><circle cx="12" cy="10" r="3"/></svg></span>
-          <span><span class="k">LOCATION</span><br><span class="v">Dhaka, Bangladesh (UTC+6)</span></span></div>
+    <div class="proj-card featured">
+      <a class="proj-shot" href="https://wordpress.org/plugins/wp-user-frontend/" rel="noopener"><img src="assets/wp-user-frontend-banner.jpg" alt="WP User Frontend" loading="lazy"></a>
+      <div class="proj-body">
+        <h3>WP User Frontend</h3>
+        <div class="proj-meta">20,000+ installs &middot; 4.1/5 from 537 reviews</div>
+        <p class="proj-desc">AI Form Builder, React migration against Figma designs, Pro user directory with faceted filtering. Hardened Stripe and PayPal payments.</p>
+        <div class="proj-tags"><span class="ai-tag">PHP</span><span class="ai-tag">React</span><span class="ai-tag">LLM APIs</span><span class="ai-tag">Tailwind</span></div>
+        <a class="proj-link" href="https://wordpress.org/plugins/wp-user-frontend/" rel="noopener">Preview Project <span>&rarr;</span></a>
       </div>
     </div>
-  </section>
 
-  <footer>
-    <p style="margin:0">&copy; 2026 Ariful Hoque</p>
-    <p class="upd">Plugin figures from the WordPress.org plugin API, 23 December 2026.</p>
-  </footer>
+    <div class="proj-card">
+      <a class="proj-shot" href="https://wordpress.org/plugins/erp/" rel="noopener"><img src="assets/erp-banner.jpg" alt="WP ERP" loading="lazy"></a>
+      <div class="proj-body">
+        <h3>WP ERP</h3>
+        <div class="proj-meta">4,000+ installs &middot; 4.4/5 from 149 reviews</div>
+        <p class="proj-desc">HRM admin rebuilt from Vue to React on a new REST API. HR Frontend, dark mode, RTL, AI CV analysis.</p>
+        <div class="proj-tags"><span class="ai-tag">React</span><span class="ai-tag">REST API</span><span class="ai-tag">Vue</span></div>
+        <a class="proj-link" href="https://wordpress.org/plugins/erp/" rel="noopener">Preview Project <span>&rarr;</span></a>
+      </div>
+    </div>
 
-</main>
-</div>
+    <div class="proj-card">
+      <a class="proj-shot" href="https://wordpress.org/plugins/wedocs/" rel="noopener"><img src="assets/wedocs-banner.jpg" alt="weDocs" loading="lazy"></a>
+      <div class="proj-body">
+        <h3>weDocs</h3>
+        <div class="proj-meta">4,000+ installs &middot; 4.6/5 from 69 reviews</div>
+        <p class="proj-desc">AI-powered knowledge base: RAG layer on pgvector, vision models, MCP server, analytics dashboard, FAQ shortcode.</p>
+        <div class="proj-tags"><span class="ai-tag">pgvector</span><span class="ai-tag">RAG</span><span class="ai-tag">MCP</span></div>
+        <a class="proj-link" href="https://wordpress.org/plugins/wedocs/" rel="noopener">Preview Project <span>&rarr;</span></a>
+      </div>
+    </div>
 
-<script>
-(function(){
-  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    <div class="proj-card">
+      <a class="proj-shot" href="https://wordpress.org/plugins/wedevs-project-manager/" rel="noopener"><img src="assets/wedevs-project-manager-banner.jpg" alt="WP Project Manager" loading="lazy"></a>
+      <div class="proj-body">
+        <h3>WP Project Manager</h3>
+        <div class="proj-meta">4,000+ installs &middot; 3.8/5 from 187 reviews</div>
+        <p class="proj-desc">Design-system UI revamp, Kanban moved to free core, AI generators, security fixes.</p>
+        <div class="proj-tags"><span class="ai-tag">React</span><span class="ai-tag">Design System</span><span class="ai-tag">AI</span></div>
+        <a class="proj-link" href="https://wordpress.org/plugins/wedevs-project-manager/" rel="noopener">Preview Project <span>&rarr;</span></a>
+      </div>
+    </div>
 
-  var bar=document.getElementById('bar'), tick=false;
-  function sc(){
-    var h=document.documentElement.scrollHeight-innerHeight;
-    bar.style.width=(h>0?(scrollY/h)*100:0)+'%'; tick=false;
-  }
-  addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(sc);}},{passive:true});
-  sc();
+    <div class="proj-card">
+      <a class="proj-shot" href="https://wordpress.org/plugins/flyhr/" rel="noopener"><img src="assets/flyhr-banner.jpg" alt="FlyHR" loading="lazy"></a>
+      <div class="proj-body">
+        <h3>FlyHR <span style="font-size:12px;font-weight:500;color:var(--faint);margin-left:6px">built solo</span></h3>
+        <div class="proj-meta">Published August 2026 &middot; v1.0.1</div>
+        <p class="proj-desc">WordPress HR plugin built end to end: REST foundation, leave engine, React admin, Playwright suites, PHPCS CI. Carried solo through the WordPress.org review.</p>
+        <div class="proj-tags"><span class="ai-tag">PHP</span><span class="ai-tag">React</span><span class="ai-tag">Playwright</span><span class="ai-tag">CI/CD</span></div>
+        <a class="proj-link" href="https://wordpress.org/plugins/flyhr/" rel="noopener">Preview Project <span>&rarr;</span></a>
+      </div>
+    </div>
 
-  /* opening title card: once per browser session, skipped under reduced motion; click skips */
-  var introMs=0, intro=document.getElementById('intro'), seen=false;
-  try{ seen=sessionStorage.getItem('introSeen')==='1'; sessionStorage.setItem('introSeen','1'); }catch(e){}
-  if(!reduce && !seen && intro){
-    introMs=1900;
-    document.documentElement.classList.add('intro');
-    var open=function(){ if(intro.classList.contains('go')) return; intro.classList.add('go');
-      setTimeout(function(){ document.documentElement.classList.remove('intro'); }, 1150); };
-    var tOpen=setTimeout(open,1700);
-    intro.addEventListener('click',function(){ clearTimeout(tOpen); open(); });
-  }
+    <div class="proj-card">
+      <a class="proj-shot" href="https://sellbuddy.co/" rel="noopener"><img src="assets/sellbuddy-shot.jpg" alt="Sellbuddy" loading="lazy"></a>
+      <div class="proj-body">
+        <h3>Sellbuddy <span style="font-size:12px;font-weight:500;color:var(--faint);margin-left:6px">SaaS</span></h3>
+        <div class="proj-meta">sellbuddy.co &middot; Built from scratch</div>
+        <p class="proj-desc">Multi-tenant commerce SaaS: subdomain storefronts, template and theme editor, per-shop RTL, Forge deployment.</p>
+        <div class="proj-tags"><span class="ai-tag">Laravel</span><span class="ai-tag">Inertia</span><span class="ai-tag">React</span><span class="ai-tag">Forge</span></div>
+        <a class="proj-link" href="https://sellbuddy.co/" rel="noopener">Preview Project <span>&rarr;</span></a>
+      </div>
+    </div>
 
-  var items=[].slice.call(document.querySelectorAll('.rv'));
-  function settle(el,d){ setTimeout(function(){ el.classList.add('done'); el.classList.remove('rv','in'); el.style.transitionDelay=''; }, 1400+d); }
-  function showAll(){items.forEach(function(e){ if(e.classList.contains('rv') && !e.classList.contains('in')){ e.classList.add('in'); settle(e,0); } });}
-  if(reduce||!('IntersectionObserver' in window)){ showAll(); }
-  else setTimeout(function(){
-    var io=new IntersectionObserver(function(es){
-      es.forEach(function(e){
-        if(!e.isIntersecting) return;
-        var el=e.target;
-        var sibs=[].slice.call(el.parentNode.children).filter(function(n){return n.classList.contains('rv');});
-        var d=Math.min(sibs.indexOf(el),6)*70;
-        el.style.transitionDelay=d+'ms';
-        el.classList.add('in'); settle(el,d); io.unobserve(el);
-      });
-    },{rootMargin:'0px 0px -7% 0px',threshold:.06});
-    items.forEach(function(e){io.observe(e);});
-    setTimeout(showAll,2600);
-  }, introMs);
+    <div class="proj-card">
+      <a class="proj-shot" href="https://flyforms.co/" rel="noopener"><img src="assets/flyforms-shot.jpg" alt="FlyForms" loading="lazy"></a>
+      <div class="proj-body">
+        <h3>FlyForms <span style="font-size:12px;font-weight:500;color:var(--faint);margin-left:6px">SaaS</span></h3>
+        <div class="proj-meta">flyforms.co &middot; Built from scratch</div>
+        <p class="proj-desc">Form builder SaaS: workspace tenancy, plan metering, conditional-logic engine, response analytics, embeddable forms.</p>
+        <div class="proj-tags"><span class="ai-tag">Laravel</span><span class="ai-tag">React</span><span class="ai-tag">TypeScript</span></div>
+        <a class="proj-link" href="https://flyforms.co/" rel="noopener">Preview Project <span>&rarr;</span></a>
+      </div>
+    </div>
 
-  function run(el){
-    var to=+el.getAttribute('data-to'), sfx=el.getAttribute('data-suffix')||'';
-    if(reduce){el.textContent=to.toLocaleString('en-US')+sfx;return;}
-    var d=1400,t0=null;
-    requestAnimationFrame(function step(ts){
-      if(t0===null)t0=ts;
-      var p=Math.min((ts-t0)/d,1), e=1-Math.pow(1-p,3);
-      el.textContent=Math.round(to*e).toLocaleString('en-US')+sfx;
-      if(p<1)requestAnimationFrame(step);
-    });
-  }
-  var nums=[].slice.call(document.querySelectorAll('.n[data-to]'));
-  if(!('IntersectionObserver' in window)){nums.forEach(run);}
-  else{
-    var io2=new IntersectionObserver(function(es){
-      es.forEach(function(e){if(e.isIntersecting){run(e.target);io2.unobserve(e.target);}});
-    },{threshold:.5});
-    nums.forEach(function(e){io2.observe(e);});
-  }
+  </div>
+</section>
 
-  var fills=[].slice.call(document.querySelectorAll('.ring .fill'));
-  function draw(c){
-    var pct=+c.getAttribute('data-pct'), len=2*Math.PI*42;
-    c.style.strokeDasharray=len;
-    c.style.strokeDashoffset=len-(len*pct/100);
-  }
-  if(reduce||!('IntersectionObserver' in window)){fills.forEach(draw);}
-  else{
-    var io3=new IntersectionObserver(function(es){
-      es.forEach(function(e){if(e.isIntersecting){draw(e.target);io3.unobserve(e.target);}});
-    },{threshold:.4});
-    fills.forEach(function(c){io3.observe(c);});
-  }
+<section class="section" id="skills">
+  <h2 class="sec-title">Technical Skills</h2>
+  <p class="sec-sub">Daily drivers, with how long I have used each</p>
+  <div class="skill-grid">
+    <div class="skill-card"><div class="skill-ic">AI</div><h4>AI &amp; LLM</h4><div class="yrs">OpenAI, Claude, Gemini, RAG</div></div>
+    <div class="skill-card"><div class="skill-ic">P</div><h4>PHP &amp; WordPress</h4><div class="yrs">5 years</div></div>
+    <div class="skill-card"><div class="skill-ic">L</div><h4>Laravel</h4><div class="yrs">5 years</div></div>
+    <div class="skill-card"><div class="skill-ic">R</div><h4>React</h4><div class="yrs">4 years</div></div>
+    <div class="skill-card"><div class="skill-ic">TS</div><h4>JS &amp; TypeScript</h4><div class="yrs">5 years</div></div>
+    <div class="skill-card"><div class="skill-ic">DB</div><h4>MySQL &amp; PostgreSQL</h4><div class="yrs">5 years</div></div>
+    <div class="skill-card"><div class="skill-ic">CI</div><h4>GitHub Actions</h4><div class="yrs">2 years</div></div>
+    <div class="skill-card"><div class="skill-ic">PW</div><h4>Playwright</h4><div class="yrs">2 years</div></div>
+  </div>
+</section>
 
-  function wire(sel, bodySel){
-    [].slice.call(document.querySelectorAll(sel)).forEach(function(box){
-      var btn=box.querySelector('button'), body=box.querySelector(bodySel);
-      function set(open){
-        box.classList.toggle('open',open);
-        btn.setAttribute('aria-expanded',open?'true':'false');
-        body.style.maxHeight=open?(body.scrollHeight+'px'):'0px';
-      }
-      set(box.classList.contains('open'));
-      btn.addEventListener('click',function(){ set(!box.classList.contains('open')); });
-      addEventListener('resize',function(){
-        if(box.classList.contains('open')) body.style.maxHeight=body.scrollHeight+'px';
-      });
-    });
-  }
-  wire('.srv','.srvbody');
-  wire('.faq','.ans');
+<section class="section" id="contact">
+  <div class="contact-card">
+    <div class="contact-left">
+      <h2>Want To Discuss?</h2>
+      <p>Feel free to reach out. I am open to new opportunities and interesting projects.</p>
+      <div class="contact-item">
+        <svg viewBox="0 0 24 24"><path d="M4 4h16v16H4z"/><path d="m4 6 8 6 8-6"/></svg>
+        hoquea57@gmail.com
+      </div>
+      <div class="contact-item">
+        <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.81.36 1.6.68 2.35a2 2 0 0 1-.45 2.11L8.09 9.43a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.75.32 1.54.55 2.35.68A2 2 0 0 1 22 16.92z"/></svg>
+        +880 1766 212263
+      </div>
+      <div class="contact-item">
+        <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        Dhaka, Bangladesh
+      </div>
+      <div class="contact-socials">
+        <a href="https://www.linkedin.com/in/arifulh" rel="noopener" aria-label="LinkedIn">
+          <svg viewBox="0 0 24 24"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05a3.74 3.74 0 0 1 3.37-1.85c3.6 0 4.27 2.37 4.27 5.46zM5.34 7.43a2.07 2.07 0 1 1 0-4.14 2.07 2.07 0 0 1 0 4.14M7.12 20.45H3.55V9h3.57zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0"/></svg></a>
+        <a href="https://github.com/arifulhoque7" rel="noopener" aria-label="GitHub">
+          <svg viewBox="0 0 24 24"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 0-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2 0-.4-.5-1.6.2-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.6.2 2.8.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.5.4.9 1.1.9 2.3v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3"/></svg></a>
+      </div>
+    </div>
+    <div class="contact-right">
+      <h3>Let's build something together.</h3>
+      <p>Currently open to new opportunities and freelance projects. Whether you need an AI integration, a SaaS platform, or a WordPress plugin, I would love to hear about it.</p>
+      <a class="contact-cv" href="mailto:hoquea57@gmail.com?subject=Work%20enquiry">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg>
+        Get In Touch
+      </a>
+    </div>
+  </div>
+</section>
 
-  var secs=[].slice.call(document.querySelectorAll('main section[id]'));
-  var links=[].slice.call(document.querySelectorAll('#snav a'));
-  if('IntersectionObserver' in window){
-    var io4=new IntersectionObserver(function(es){
-      es.forEach(function(e){
-        if(!e.isIntersecting) return;
-        links.forEach(function(a){ a.classList.toggle('on', a.getAttribute('href')==='#'+e.target.id); });
-      });
-    },{rootMargin:'-45% 0px -50% 0px'});
-    secs.forEach(function(s){io4.observe(s);});
-  }
+<footer>
+  <div class="copy">&copy; 2026 Ariful Hoque. All rights reserved.</div>
+  <div class="flinks">
+    <a href="https://www.linkedin.com/in/arifulh" rel="noopener">LinkedIn</a>
+    <a href="https://github.com/arifulhoque7" rel="noopener">GitHub</a>
+    <a href="mailto:hoquea57@gmail.com">Email</a>
+  </div>
+</footer>
 
-  /* timeline line draws as you scroll, dots fill as they pass */
-  var tl=document.querySelector('.tl'), tlis=[].slice.call(document.querySelectorAll('.tli'));
-  function tlp(){
-    if(!tl) return;
-    if(reduce){ tl.style.setProperty('--tlp',1); tlis.forEach(function(li){li.classList.add('hit');}); return; }
-    var r=tl.getBoundingClientRect(), mark=innerHeight*0.62;
-    tl.style.setProperty('--tlp', Math.min(Math.max((mark-r.top)/r.height,0),1));
-    tlis.forEach(function(li){ li.classList.toggle('hit', li.getBoundingClientRect().top+10 < mark); });
-  }
-  var tlTick=false;
-  addEventListener('scroll',function(){ if(!tlTick){ tlTick=true; requestAnimationFrame(function(){ tlp(); tlTick=false; }); } },{passive:true});
-  tlp();
-
-  /* pointer effects: only for a real mouse, never under reduced motion */
-  if(!reduce && matchMedia('(pointer:fine)').matches){
-    /* soft spotlight that follows the cursor across each panel */
-    [].slice.call(document.querySelectorAll('.panel')).forEach(function(p){
-      p.addEventListener('mousemove',function(ev){
-        var r=p.getBoundingClientRect();
-        p.style.setProperty('--mx',(ev.clientX-r.left)+'px');
-        p.style.setProperty('--my',(ev.clientY-r.top)+'px');
-      });
-    });
-    /* 3D tilt on cards */
-    [].slice.call(document.querySelectorAll('.work,.stat,.ring,.skill,.aic')).forEach(function(c){
-      var k = c.classList.contains('work') ? 2.5 : 7;
-      c.addEventListener('mouseenter',function(){ c.style.transition='transform .18s ease-out, box-shadow .4s, border-color .4s, background .4s'; });
-      c.addEventListener('mousemove',function(ev){
-        var r=c.getBoundingClientRect(), x=(ev.clientX-r.left)/r.width-.5, y=(ev.clientY-r.top)/r.height-.5;
-        c.style.transform='perspective(900px) rotateX('+(-y*k).toFixed(2)+'deg) rotateY('+(x*k).toFixed(2)+'deg) translateY(-4px)';
-      });
-      c.addEventListener('mouseleave',function(){
-        c.style.transition='transform .6s cubic-bezier(.16,1,.3,1), box-shadow .4s, border-color .4s, background .4s';
-        c.style.transform='';
-      });
-    });
-    /* magnetic buttons */
-    [].slice.call(document.querySelectorAll('.btn.solid,.arrowb')).forEach(function(b){
-      var spin = b.classList.contains('arrowb') ? ' rotate(45deg)' : '';
-      b.addEventListener('mousemove',function(ev){
-        var r=b.getBoundingClientRect();
-        var x=ev.clientX-r.left-r.width/2, y=ev.clientY-r.top-r.height/2;
-        b.style.transform='translate('+(x*.22).toFixed(1)+'px,'+(y*.32).toFixed(1)+'px)'+spin;
-      });
-      b.addEventListener('mouseleave',function(){ b.style.transform=''; });
-    });
-  }
-})();
-</script>
 </body>
 </html>
