@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>বায়োডাটা - Ariful Hoque</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+Bengali:wght@400;600;700&family=Playfair+Display:wght@600;700&family=Source+Serif+4:wght@400;600&display=swap');
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Source Serif 4', 'Noto Serif Bengali', Georgia, serif;
+    background: #f5f0eb;
+    color: #2c2c2c;
+    line-height: 1.6;
+    padding: 20px;
+  }
+
+  .page {
+    max-width: 800px;
+    margin: 0 auto;
+    background: #fff;
+    border: 3px double #8b6914;
+    padding: 50px 55px;
+    box-shadow: 0 2px 20px rgba(0,0,0,0.08);
+    position: relative;
+  }
+
+  .page::before {
+    content: '';
+    position: absolute;
+    inset: 8px;
+    border: 1px solid #d4b96a;
+    pointer-events: none;
+  }
+
+  .header {
+    text-align: center;
+    margin-bottom: 35px;
+    padding-bottom: 20px;
+    border-bottom: 2px solid #8b6914;
+  }
+
+  .bismillah {
+    font-family: 'Noto Serif Bengali', serif;
+    font-size: 22px;
+    color: #8b6914;
+    margin-bottom: 8px;
+    letter-spacing: 1px;
+  }
+
+  .title {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    font-weight: 700;
+    color: #3a3a3a;
+    margin-bottom: 2px;
+    letter-spacing: 2px;
+  }
+
+  .title-bn {
+    font-family: 'Noto Serif Bengali', serif;
+    font-size: 20px;
+    color: #666;
+  }
+
+  .photo-section {
+    text-align: center;
+    margin-bottom: 30px;
+  }
+
+  .photo-section img {
+    width: 200px;
+    height: 250px;
+    object-fit: cover;
+    object-position: center 15%;
+    border: 3px solid #8b6914;
+    padding: 4px;
+    background: #fff;
+  }
+
+  .section {
+    margin-bottom: 28px;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    font-weight: 700;
+    color: #8b6914;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    border-bottom: 1px solid #e0d5c0;
+    padding-bottom: 6px;
+    margin-bottom: 14px;
+  }
+
+  .info-table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  .info-table tr {
+    border-bottom: 1px dotted #e8e0d4;
+  }
+
+  .info-table tr:last-child {
+    border-bottom: none;
+  }
+
+  .info-table td {
+    padding: 7px 0;
+    vertical-align: top;
+  }
+
+  .info-table td:first-child {
+    width: 200px;
+    font-weight: 600;
+    color: #555;
+    font-size: 14px;
+  }
+
+  .info-table td:last-child {
+    color: #2c2c2c;
+    font-size: 15px;
+  }
+
+  .placeholder {
+    color: #bbb;
+    font-style: italic;
+  }
+
+  .edu-item {
+    margin-bottom: 10px;
+  }
+
+  .edu-item .degree {
+    font-weight: 600;
+    font-size: 15px;
+  }
+
+  .edu-item .school {
+    color: #555;
+    font-size: 14px;
+  }
+
+  .edu-item .result {
+    color: #8b6914;
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  .footer {
+    text-align: center;
+    margin-top: 35px;
+    padding-top: 18px;
+    border-top: 2px solid #8b6914;
+    font-size: 13px;
+    color: #999;
+  }
+
+  @media print {
+    body { background: none; padding: 0; }
+    .page { border: 3px double #8b6914; box-shadow: none; padding: 40px 50px; }
+  }
+
+  @media (max-width: 600px) {
+    .page { padding: 30px 25px; }
+    .info-table td:first-child { width: 140px; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="header">
+    <div class="bismillah">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيم</div>
+    <div class="title">BIODATA</div>
+    <div class="title-bn">বায়োডাটা</div>
+  </div>
+
+  <div class="photo-section">
+    <img src="photo.jpg" alt="Ariful Hoque">
+  </div>
+
+  <div class="section">
+    <div class="section-title">Personal Information / ব্যক্তিগত তথ্য</div>
+    <table class="info-table">
+      <tr><td>Name / নাম</td><td>Ariful Hoque</td></tr>
+      <tr><td>Date of Birth / জন্ম তারিখ</td><td class="placeholder">--</td></tr>
+      <tr><td>Height / উচ্চতা</td><td class="placeholder">--</td></tr>
+      <tr><td>Weight / ওজন</td><td class="placeholder">--</td></tr>
+      <tr><td>Complexion / গাত্রবর্ণ</td><td class="placeholder">--</td></tr>
+      <tr><td>Blood Group / রক্তের গ্রুপ</td><td class="placeholder">--</td></tr>
+      <tr><td>Religion / ধর্ম</td><td class="placeholder">--</td></tr>
+      <tr><td>Marital Status / বৈবাহিক অবস্থা</td><td class="placeholder">--</td></tr>
+      <tr><td>Nationality / জাতীয়তা</td><td>Bangladeshi</td></tr>
+    </table>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Education / শিক্ষাগত যোগ্যতা</div>
+    <div class="edu-item">
+      <div class="degree">M.Sc. in Computer Science &amp; Engineering (Ongoing)</div>
+      <div class="school">Bangladesh University of Engineering and Technology (BUET), Dhaka</div>
+      <div class="result">2023 - Present</div>
+    </div>
+    <div class="edu-item">
+      <div class="degree">B.Sc. in Computer Science &amp; Engineering</div>
+      <div class="school">BRAC University, Dhaka</div>
+      <div class="result">CGPA 3.66 / 4.00 (2017 - 2021)</div>
+    </div>
+    <div class="edu-item">
+      <div class="degree">Higher Secondary Certificate (HSC)</div>
+      <div class="school">Tejgaon College, Dhaka</div>
+      <div class="result">GPA 5.00 / 5.00 (2014 - 2016)</div>
+    </div>
+    <div class="edu-item">
+      <div class="degree">Secondary School Certificate (SSC)</div>
+      <div class="school">Bangladesh International School &amp; College, Riyadh</div>
+      <div class="result">GPA 4.75 / 5.00 (2012 - 2014)</div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Professional Information / পেশাগত তথ্য</div>
+    <table class="info-table">
+      <tr><td>Designation / পদবী</td><td>Software Engineer II</td></tr>
+      <tr><td>Company / প্রতিষ্ঠান</td><td>weDevs, Dhaka</td></tr>
+      <tr><td>Experience / অভিজ্ঞতা</td><td>5+ Years</td></tr>
+    </table>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Family Information / পারিবারিক তথ্য</div>
+    <table class="info-table">
+      <tr><td>Father's Name / পিতার নাম</td><td class="placeholder">--</td></tr>
+      <tr><td>Father's Occupation / পিতার পেশা</td><td class="placeholder">--</td></tr>
+      <tr><td>Mother's Name / মাতার নাম</td><td class="placeholder">--</td></tr>
+      <tr><td>Mother's Occupation / মাতার পেশা</td><td class="placeholder">--</td></tr>
+      <tr><td>Brothers / ভাই</td><td class="placeholder">--</td></tr>
+      <tr><td>Sisters / বোন</td><td class="placeholder">--</td></tr>
+    </table>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Address / ঠিকানা</div>
+    <table class="info-table">
+      <tr><td>Present Address / বর্তমান ঠিকানা</td><td class="placeholder">--</td></tr>
+      <tr><td>Permanent Address / স্থায়ী ঠিকানা</td><td class="placeholder">--</td></tr>
+    </table>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Contact / যোগাযোগ</div>
+    <table class="info-table">
+      <tr><td>Mobile / মোবাইল</td><td>+880 1766 212263</td></tr>
+      <tr><td>Email / ইমেইল</td><td>hoquea57@gmail.com</td></tr>
+    </table>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Expected Partner / প্রত্যাশিত জীবনসঙ্গী</div>
+    <table class="info-table">
+      <tr><td>Age / বয়স</td><td class="placeholder">--</td></tr>
+      <tr><td>Education / শিক্ষাগত যোগ্যতা</td><td class="placeholder">--</td></tr>
+      <tr><td>Other / অন্যান্য</td><td class="placeholder">--</td></tr>
+    </table>
+  </div>
+
+  <div class="footer">
+    This biodata is prepared for the purpose of marriage negotiation only.
+  </div>
+
+</div>
+</body>
+</html>
