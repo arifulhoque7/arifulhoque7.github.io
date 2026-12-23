@@ -5,120 +5,177 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>বায়োডাটা - Ariful Hoque</title>
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+Bengali:wght@400;600;700&family=Playfair+Display:wght@600;700&family=Source+Serif+4:wght@400;600&display=swap');
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+Bengali:wght@400;600;700&family=Playfair+Display:wght@600;700&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap');
 
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
   body {
     font-family: 'Source Serif 4', 'Noto Serif Bengali', Georgia, serif;
-    background: #f5f0eb;
+    background: #ece6dd;
     color: #2c2c2c;
     line-height: 1.6;
-    padding: 20px;
+    padding: 24px;
+    min-height: 100vh;
   }
 
   .page {
-    max-width: 800px;
+    max-width: 780px;
     margin: 0 auto;
-    background: #fff;
+    background: #fffdf9;
     border: 3px double #8b6914;
-    padding: 50px 55px;
-    box-shadow: 0 2px 20px rgba(0,0,0,0.08);
+    padding: 48px 56px;
+    box-shadow: 0 4px 30px rgba(0,0,0,0.10), 0 1px 4px rgba(0,0,0,0.06);
     position: relative;
   }
 
   .page::before {
     content: '';
     position: absolute;
-    inset: 8px;
+    inset: 7px;
     border: 1px solid #d4b96a;
     pointer-events: none;
   }
 
+  .corner { position: absolute; width: 20px; height: 20px; border-color: #8b6914; pointer-events: none; }
+  .corner-tl { top: 14px; left: 14px; border-top: 2px solid; border-left: 2px solid; }
+  .corner-tr { top: 14px; right: 14px; border-top: 2px solid; border-right: 2px solid; }
+  .corner-bl { bottom: 14px; left: 14px; border-bottom: 2px solid; border-left: 2px solid; }
+  .corner-br { bottom: 14px; right: 14px; border-bottom: 2px solid; border-right: 2px solid; }
+
   .header {
     text-align: center;
-    margin-bottom: 35px;
-    padding-bottom: 20px;
-    border-bottom: 2px solid #8b6914;
+    margin-bottom: 32px;
+    padding-bottom: 22px;
+    border-bottom: 1px solid #d4b96a;
   }
 
   .bismillah {
-    font-family: 'Noto Serif Bengali', serif;
-    font-size: 22px;
+    font-size: 26px;
     color: #8b6914;
-    margin-bottom: 8px;
-    letter-spacing: 1px;
+    margin-bottom: 12px;
+    letter-spacing: 2px;
+    direction: rtl;
   }
 
   .title {
     font-family: 'Playfair Display', serif;
-    font-size: 32px;
+    font-size: 36px;
     font-weight: 700;
-    color: #3a3a3a;
-    margin-bottom: 2px;
-    letter-spacing: 2px;
+    color: #2c2c2c;
+    letter-spacing: 6px;
+    margin-bottom: 4px;
   }
 
   .title-bn {
     font-family: 'Noto Serif Bengali', serif;
-    font-size: 20px;
-    color: #666;
+    font-size: 18px;
+    color: #8b6914;
+    letter-spacing: 3px;
   }
 
-  .photo-section {
-    text-align: center;
-    margin-bottom: 30px;
+  .photo-name {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 36px;
+    margin-bottom: 32px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid #e8e0d4;
   }
 
-  .photo-section img {
-    width: 200px;
-    height: 250px;
+  .photo-frame {
+    flex-shrink: 0;
+    width: 220px;
+    height: 275px;
+    border: 2px solid #8b6914;
+    padding: 5px;
+    background: #fff;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.10);
+  }
+
+  .photo-frame img {
+    width: 100%;
+    height: 100%;
     object-fit: cover;
     object-position: center 15%;
-    border: 3px solid #8b6914;
-    padding: 4px;
-    background: #fff;
+    display: block;
     cursor: pointer;
-    transition: transform 0.3s ease;
+  }
+
+  .name-block {
+    text-align: left;
+  }
+
+  .name-block h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    font-weight: 700;
+    color: #2c2c2c;
+    line-height: 1.2;
+    margin-bottom: 6px;
+  }
+
+  .name-block .subtitle {
+    font-size: 15px;
+    color: #8b6914;
+    font-weight: 600;
+  }
+
+  .name-block .subtitle-light {
+    font-size: 14px;
+    color: #777;
+    margin-top: 2px;
   }
 
   .photo-overlay {
     display: none;
     position: fixed;
     inset: 0;
-    background: rgba(0,0,0,0.85);
+    background: rgba(0,0,0,0.88);
     z-index: 100;
     justify-content: center;
     align-items: center;
     cursor: pointer;
+    backdrop-filter: blur(4px);
   }
 
-  .photo-overlay.active {
-    display: flex;
-  }
+  .photo-overlay.active { display: flex; }
 
   .photo-overlay img {
     max-width: 90vw;
     max-height: 90vh;
     object-fit: contain;
     border: 4px solid #fff;
-    border-radius: 4px;
+    border-radius: 2px;
+    box-shadow: 0 8px 40px rgba(0,0,0,0.5);
   }
 
   .section {
-    margin-bottom: 28px;
+    margin-bottom: 26px;
   }
 
   .section-title {
     font-family: 'Playfair Display', serif;
-    font-size: 17px;
+    font-size: 14px;
     font-weight: 700;
     color: #8b6914;
     text-transform: uppercase;
-    letter-spacing: 1.5px;
-    border-bottom: 1px solid #e0d5c0;
-    padding-bottom: 6px;
-    margin-bottom: 14px;
+    letter-spacing: 2px;
+    padding-bottom: 8px;
+    margin-bottom: 12px;
+    border-bottom: 1px solid #e8e0d4;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .section-title::before {
+    content: '';
+    width: 4px;
+    height: 16px;
+    background: #8b6914;
+    border-radius: 2px;
+    flex-shrink: 0;
   }
 
   .info-table {
@@ -127,77 +184,102 @@
   }
 
   .info-table tr {
-    border-bottom: 1px dotted #e8e0d4;
+    border-bottom: 1px solid #f0ebe3;
   }
 
-  .info-table tr:last-child {
-    border-bottom: none;
-  }
+  .info-table tr:last-child { border-bottom: none; }
 
   .info-table td {
-    padding: 7px 0;
+    padding: 9px 8px 9px 0;
     vertical-align: top;
+    font-size: 15px;
   }
 
   .info-table td:first-child {
-    width: 200px;
+    width: 240px;
     font-weight: 600;
     color: #555;
     font-size: 14px;
+    white-space: nowrap;
   }
 
   .info-table td:last-child {
     color: #2c2c2c;
-    font-size: 15px;
   }
 
   .placeholder {
-    color: #bbb;
+    color: #c5bfb5;
     font-style: italic;
   }
 
-  .edu-item {
-    margin-bottom: 10px;
+  .edu-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px 24px;
   }
 
-  .edu-item .degree {
+  .edu-card {
+    padding: 12px 16px;
+    background: #faf7f2;
+    border-left: 3px solid #8b6914;
+    border-radius: 0 4px 4px 0;
+  }
+
+  .edu-card .degree {
     font-weight: 600;
-    font-size: 15px;
-  }
-
-  .edu-item .school {
-    color: #555;
     font-size: 14px;
+    color: #2c2c2c;
+    line-height: 1.4;
   }
 
-  .edu-item .result {
+  .edu-card .school {
+    color: #666;
+    font-size: 13px;
+    margin-top: 2px;
+  }
+
+  .edu-card .year {
     color: #8b6914;
-    font-size: 14px;
+    font-size: 13px;
     font-weight: 600;
+    margin-top: 4px;
   }
 
   .footer {
     text-align: center;
-    margin-top: 35px;
-    padding-top: 18px;
-    border-top: 2px solid #8b6914;
-    font-size: 13px;
-    color: #999;
+    margin-top: 32px;
+    padding-top: 16px;
+    border-top: 1px solid #d4b96a;
+    font-size: 12px;
+    color: #aaa;
+    font-style: italic;
   }
 
   @media print {
     body { background: none; padding: 0; }
-    .page { border: 3px double #8b6914; box-shadow: none; padding: 40px 50px; }
+    .page { box-shadow: none; padding: 36px 48px; }
+    .photo-overlay { display: none !important; }
   }
 
-  @media (max-width: 600px) {
-    .page { padding: 30px 25px; }
-    .info-table td:first-child { width: 140px; }
+  @media (max-width: 640px) {
+    body { padding: 12px; }
+    .page { padding: 28px 22px; }
+    .photo-name { flex-direction: column; text-align: center; gap: 16px; }
+    .name-block { text-align: center; }
+    .photo-frame { width: 180px; height: 225px; }
+    .edu-grid { grid-template-columns: 1fr; }
+    .info-table td:first-child { width: auto; white-space: normal; font-size: 13px; }
+    .info-table td:last-child { font-size: 14px; }
+    .corner { display: none; }
   }
 </style>
 </head>
 <body>
 <div class="page">
+  <div class="corner corner-tl"></div>
+  <div class="corner corner-tr"></div>
+  <div class="corner corner-bl"></div>
+  <div class="corner corner-br"></div>
 
   <div class="header">
     <div class="bismillah">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيم</div>
@@ -205,8 +287,15 @@
     <div class="title-bn">বায়োডাটা</div>
   </div>
 
-  <div class="photo-section">
-    <img src="photo.jpg" alt="Ariful Hoque" onclick="document.getElementById('photoOverlay').classList.add('active')">
+  <div class="photo-name">
+    <div class="photo-frame">
+      <img src="photo.jpg" alt="Ariful Hoque" onclick="document.getElementById('photoOverlay').classList.add('active')">
+    </div>
+    <div class="name-block">
+      <h2>Ariful Hoque</h2>
+      <div class="subtitle">Software Engineer II</div>
+      <div class="subtitle-light">weDevs, Dhaka</div>
+    </div>
   </div>
 
   <div class="photo-overlay" id="photoOverlay" onclick="this.classList.remove('active')">
@@ -216,7 +305,6 @@
   <div class="section">
     <div class="section-title">Personal Information / ব্যক্তিগত তথ্য</div>
     <table class="info-table">
-      <tr><td>Name / নাম</td><td>Ariful Hoque</td></tr>
       <tr><td>Date of Birth / জন্ম তারিখ</td><td class="placeholder">--</td></tr>
       <tr><td>Height / উচ্চতা</td><td class="placeholder">--</td></tr>
       <tr><td>Weight / ওজন</td><td class="placeholder">--</td></tr>
@@ -230,25 +318,27 @@
 
   <div class="section">
     <div class="section-title">Education / শিক্ষাগত যোগ্যতা</div>
-    <div class="edu-item">
-      <div class="degree">M.Sc. in Computer Science &amp; Engineering (Ongoing)</div>
-      <div class="school">Bangladesh University of Engineering and Technology (BUET), Dhaka</div>
-      <div class="result">2023 - Present</div>
-    </div>
-    <div class="edu-item">
-      <div class="degree">B.Sc. in Computer Science &amp; Engineering</div>
-      <div class="school">BRAC University, Dhaka</div>
-      <div class="result">2017 - 2021</div>
-    </div>
-    <div class="edu-item">
-      <div class="degree">Higher Secondary Certificate (HSC)</div>
-      <div class="school">Tejgaon College, Dhaka</div>
-      <div class="result">2014 - 2016</div>
-    </div>
-    <div class="edu-item">
-      <div class="degree">Secondary School Certificate (SSC)</div>
-      <div class="school">Bangladesh International School &amp; College, Riyadh</div>
-      <div class="result">2012 - 2014</div>
+    <div class="edu-grid">
+      <div class="edu-card">
+        <div class="degree">M.Sc. in CSE (Ongoing)</div>
+        <div class="school">BUET, Dhaka</div>
+        <div class="year">2023 - Present</div>
+      </div>
+      <div class="edu-card">
+        <div class="degree">B.Sc. in CSE</div>
+        <div class="school">BRAC University, Dhaka</div>
+        <div class="year">2017 - 2021</div>
+      </div>
+      <div class="edu-card">
+        <div class="degree">HSC</div>
+        <div class="school">Tejgaon College, Dhaka</div>
+        <div class="year">2014 - 2016</div>
+      </div>
+      <div class="edu-card">
+        <div class="degree">SSC</div>
+        <div class="school">BISC, Riyadh</div>
+        <div class="year">2012 - 2014</div>
+      </div>
     </div>
   </div>
 
