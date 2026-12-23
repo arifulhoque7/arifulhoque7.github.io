@@ -78,6 +78,31 @@
     border: 3px solid #8b6914;
     padding: 4px;
     background: #fff;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+  }
+
+  .photo-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.85);
+    z-index: 100;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+  }
+
+  .photo-overlay.active {
+    display: flex;
+  }
+
+  .photo-overlay img {
+    max-width: 90vw;
+    max-height: 90vh;
+    object-fit: contain;
+    border: 4px solid #fff;
+    border-radius: 4px;
   }
 
   .section {
@@ -181,6 +206,10 @@
   </div>
 
   <div class="photo-section">
+    <img src="photo.jpg" alt="Ariful Hoque" onclick="document.getElementById('photoOverlay').classList.add('active')">
+  </div>
+
+  <div class="photo-overlay" id="photoOverlay" onclick="this.classList.remove('active')">
     <img src="photo.jpg" alt="Ariful Hoque">
   </div>
 
@@ -209,17 +238,17 @@
     <div class="edu-item">
       <div class="degree">B.Sc. in Computer Science &amp; Engineering</div>
       <div class="school">BRAC University, Dhaka</div>
-      <div class="result">CGPA 3.66 / 4.00 (2017 - 2021)</div>
+      <div class="result">2017 - 2021</div>
     </div>
     <div class="edu-item">
       <div class="degree">Higher Secondary Certificate (HSC)</div>
       <div class="school">Tejgaon College, Dhaka</div>
-      <div class="result">GPA 5.00 / 5.00 (2014 - 2016)</div>
+      <div class="result">2014 - 2016</div>
     </div>
     <div class="edu-item">
       <div class="degree">Secondary School Certificate (SSC)</div>
       <div class="school">Bangladesh International School &amp; College, Riyadh</div>
-      <div class="result">GPA 4.75 / 5.00 (2012 - 2014)</div>
+      <div class="result">2012 - 2014</div>
     </div>
   </div>
 
